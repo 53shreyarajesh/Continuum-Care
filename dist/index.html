@@ -11,7 +11,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
     .shell { width: min(100% - 3rem, 78rem); margin-inline: auto; }
-    header { min-height: 5.5rem; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    header { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
     .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 650; }
     .mark { width: 2rem; height: 1.2rem; position: relative; }
     .mark::before, .mark::after { content: ""; position: absolute; width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-radius: 50%; top: 0; }
@@ -25,6 +25,18 @@
     .loop { position: absolute; inset: 16% auto auto 19%; width: 54%; aspect-ratio: 1; border: clamp(1rem, 4vw, 4rem) solid #b9dcff; border-radius: 50%; transform: rotate(-38deg) scaleX(.83); }
     .loop + .loop { inset: 35% auto auto 34%; border-color: #579ce3; mix-blend-mode: screen; }
     footer { border-top: 1px solid var(--line); padding-block: 1.3rem; color: #365675; font-size: .875rem; }
+    .directory-button { padding: .55rem .9rem; border: 1px solid #6985a5; border-radius: .5rem; background: white; color: var(--ink); font: inherit; cursor: pointer; }
+    .directory-button:hover { background: #e5effa; }
+    :focus-visible { outline: 3px solid #2469ae; outline-offset: 3px; }
+    .directory { width: min(34rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: clamp(1rem, 5vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); color: var(--ink); }
+    .directory::backdrop { background: rgb(13 34 62 / 60%); }
+    .directory-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .directory h2 { margin: 0; font-size: 1.5rem; }
+    .directory p { margin: .65rem 0; font-size: 1rem; }
+    .directory-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .directory-list li { padding-block: .8rem; border-top: 1px solid var(--line); }
+    .directory-list a, .directory-list summary { color: var(--ink); font-weight: 650; }
+    .directory-list summary { cursor: pointer; }
     @media (max-width: 720px) {
       main { grid-template-columns: 1fr; min-height: auto; }
       .art { aspect-ratio: 1.35; }
@@ -36,14 +48,54 @@
 <body>
   <header class="shell">
     <span class="brand"><span class="mark" aria-hidden="true"></span>Continuum Care</span>
+    <button class="directory-button" id="open-directory" type="button" aria-haspopup="dialog" aria-controls="help-directory">Help directory</button>
   </header>
   <main class="shell">
     <div>
-      <h1>Continuum <span>Care</span></h1>
+      <h1 id="home" tabindex="-1">Continuum <span>Care</span></h1>
       <p>Care that stays connected.</p>
     </div>
     <div class="art" aria-hidden="true"><div class="loop"></div><div class="loop"></div></div>
   </main>
   <footer class="shell">Continuum Care</footer>
+  <dialog class="directory" id="help-directory" aria-labelledby="directory-title">
+    <div class="directory-heading">
+      <h2 id="directory-title">Help directory</h2>
+      <form method="dialog">
+        <button class="directory-button" type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <p>What would you like to do?</p>
+    <nav aria-label="Help topics">
+      <ul class="directory-list">
+        <li><a href="#home" id="directory-home">Go to the homepage</a></li>
+        <li>
+          <details>
+            <summary>Find a feature</summary>
+            <p>Continuum Care currently has a homepage and this help directory. Check this directory for links to new sections as they become available.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Fix a page that won’t load</summary>
+            <p>Refresh the page. If it still won’t load, check your internet connection and try opening the homepage again.</p>
+          </details>
+        </li>
+      </ul>
+    </nav>
+  </dialog>
+  <script>
+    const directory = document.querySelector('#help-directory');
+    const home = document.querySelector('#home');
+
+    document.querySelector('#open-directory').addEventListener('click', () => {
+      directory.showModal();
+    });
+
+    document.querySelector('#directory-home').addEventListener('click', () => {
+      directory.close();
+      home.focus();
+    });
+  </script>
 </body>
 </html>
