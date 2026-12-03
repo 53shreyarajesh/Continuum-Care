@@ -7,6 +7,12 @@ import { Home as PatientHome } from './patient/Home';
 import { Messages } from './patient/Messages';
 import { PatientLayout } from './patient/PatientLayout';
 import { Records } from './patient/Records';
+import { Calendar } from './provider/Calendar';
+import { ProviderHome } from './provider/Home';
+import { ProviderMessages } from './provider/Messages';
+import { PatientChart } from './provider/PatientChart';
+import { Patients } from './provider/Patients';
+import { ProviderLayout } from './provider/ProviderLayout';
 import { Recovery } from './patient/recovery';
 import { Settings } from './patient/Settings';
 import { VisitPrepForm, VisitPrepIndex } from './patient/VisitPrep';
@@ -61,7 +67,23 @@ export function App() {
         <Route path="settings" element={<Settings />} />
       </Route>
 
-      <Route path="provider/*" element={<RequireRole role="provider"><p>Provider portal</p></RequireRole>} />
+      <Route
+        path="provider"
+        element={
+          <RequireRole role="provider">
+            <DirectoryProvider fallback={boot}>
+              <ProviderLayout />
+            </DirectoryProvider>
+          </RequireRole>
+        }
+      >
+        <Route index element={<ProviderHome />} />
+        <Route path="patients" element={<Patients />} />
+        <Route path="patients/:patientId" element={<PatientChart />} />
+        <Route path="appointments" element={<Calendar />} />
+        <Route path="messages" element={<ProviderMessages />} />
+        <Route path="messages/:threadId" element={<ProviderMessages />} />
+      </Route>
     </Routes>
   );
 }

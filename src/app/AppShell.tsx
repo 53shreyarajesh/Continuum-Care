@@ -57,7 +57,9 @@ function ProfileMenu({ menu, subtitle }: { menu: AppShellProps['menu']; subtitle
   const navigate = useNavigate();
   const { open, setOpen, ref } = usePopover();
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname, setOpen]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname, setOpen]);
   if (!session) return null;
   return (
     <div className="popover-wrap" ref={ref}>

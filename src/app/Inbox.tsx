@@ -104,6 +104,7 @@ export function Inbox({ role, userId, basePath, recipients, nameFor, lede, onCha
           {composing ? (
             <Compose
               recipients={recipients}
+              initialTo={params.get('to') ?? undefined}
               initialBody={params.get('compose') ?? ''}
               onCancel={() => {
                 setParams({});
@@ -152,8 +153,12 @@ export function Inbox({ role, userId, basePath, recipients, nameFor, lede, onCha
 function Thread({ thread, title, mine, onReply, basePath, role }: { thread: MessageThread; title: string; mine: (from: string) => boolean; onReply: (body: string) => Promise<void>; basePath: string; role: 'patient' | 'provider' }) {
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView({ block: 'end' }), [thread.messages.length]);
+  const listRef = useRef<HTMLOListElement>(null);
+  // Show the newest message: scroll the conversation, not the page.
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [thread.id, thread.messages.length]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -175,7 +180,7 @@ function Thread({ thread, title, mine, onReply, basePath, role }: { thread: Mess
           <p className="meta">With {title}</p>
         </div>
       </header>
-      <ol className="messages">
+      <ol className="messages" ref={listRef}>
         {thread.messages.map((m, i) => {
           const showDay = i === 0 || thread.messages[i - 1].sentAt.slice(0, 10) !== m.sentAt.slice(0, 10);
           return (
@@ -192,7 +197,6 @@ function Thread({ thread, title, mine, onReply, basePath, role }: { thread: Mess
           );
         })}
       </ol>
-      <div ref={endRef} />
       <form className="reply" onSubmit={submit}>
         <label htmlFor="reply-box" className="visually-hidden">
           Reply
@@ -207,8 +211,8 @@ function Thread({ thread, title, mine, onReply, basePath, role }: { thread: Mess
   );
 }
 
-function Compose({ recipients, initialBody, onCancel, onSend }: { recipients: InboxProps['recipients']; initialBody: string; onCancel: () => void; onSend: (to: string, subject: string, body: string) => Promise<void> }) {
-  const [to, setTo] = useState(recipients[0]?.id ?? '');
+function Compose({ recipients, initialTo, initialBody, onCancel, onSend }: { recipients: InboxProps['recipients']; initialTo?: string; initialBody: string; onCancel: () => void; onSend: (to: string, subject: string, body: string) => Promise<void> }) {
+  const [to, setTo] = useState(initialTo && recipients.some((r) => r.id === initialTo) ? initialTo : (recipients[0]?.id ?? ''));
   const [subject, setSubject] = useState(initialBody ? 'How I have been feeling' : '');
   const [body, setBody] = useState(initialBody);
   const [errors, setErrors] = useState<Record<string, string>>({});

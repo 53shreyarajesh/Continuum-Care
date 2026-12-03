@@ -442,7 +442,9 @@ export function Records() {
 function EditInsurance({ ins, onClose, onSave }: { ins: Insurance | null; onClose: () => void; onSave: (i: Insurance) => Promise<void> }) {
   const [v, setV] = useState<Insurance | null>(ins);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setV(ins), [ins]);
+  useEffect(() => {
+    setV(ins);
+  }, [ins]);
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!v) return;

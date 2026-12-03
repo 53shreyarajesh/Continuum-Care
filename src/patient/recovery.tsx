@@ -203,7 +203,7 @@ function CheckInResult({ checkIn, plan, phone, onEdit }: { checkIn: CheckIn; pla
   );
 }
 
-function PainTrend({ checkIns }: { checkIns: CheckIn[] }) {
+export function PainTrend({ checkIns }: { checkIns: CheckIn[] }) {
   const list = [...checkIns].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
   if (list.length < 2) return null;
   const w = 320;
