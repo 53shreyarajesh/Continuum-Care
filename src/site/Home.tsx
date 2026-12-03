@@ -22,7 +22,6 @@ export function Home() {
               Tell your doctor how you have been feeling a few days before your visit, in a few taps. They read it before you arrive, so
               your time together goes to what matters.
             </p>
-            <p className="hero-lede hero-lede-2">Coming home from the hospital? CareLink turns your discharge papers into simple steps for each day.</p>
             <div className="hero-actions">
               <Link className="btn" to="/signup">
                 Create your account
@@ -32,6 +31,7 @@ export function Home() {
                 <Icon name="arrowRight" />
               </Link>
             </div>
+            <p className="hero-lede hero-lede-2">Coming home from the hospital? CareLink turns your discharge papers into simple steps for each day.</p>
           </div>
 
           <div className="hero-art" ref={art}>

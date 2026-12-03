@@ -231,7 +231,7 @@
   gap: 10px;
   min-height: 48px;
   padding: 4px 10px 4px 4px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--r-pill);
   background: transparent;
   color: var(--ink);
@@ -319,10 +319,13 @@
   display: none;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1320px) {
   .profile-name {
     display: none;
   }
+}
+
+@media (max-width: 1080px) {
 
   .app-tabs a {
     padding: 0 10px;
@@ -1945,7 +1948,7 @@ div.step {
   padding: 12px 8px;
   margin: 0 -8px;
   width: calc(100% + 16px);
-  border: 0;
+  border: 1px solid transparent;
   border-radius: 12px;
   background: none;
   color: var(--ink);
@@ -2472,7 +2475,7 @@ div.step {
   gap: 10px;
   min-height: 56px;
   padding: 0 22px 0 18px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--r-pill);
   background: var(--ink);
   color: #fff;

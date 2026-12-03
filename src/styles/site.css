@@ -204,7 +204,8 @@ main:focus {
 }
 
 .hero-lede-2 {
-  margin-top: 14px;
+  margin-top: 28px;
+  font-size: 1.0625rem;
 }
 
 .hero-actions {
@@ -1657,4 +1658,19 @@ main:focus {
 
 .intro-actions {
   margin-top: 32px;
+}
+
+/* Short laptop screens (1280 x 610 at 150% scaling): keep the action in view. */
+@media (min-width: 1080px) and (max-height: 820px) {
+  .hero .display {
+    font-size: clamp(3rem, 10.5vh, 6.25rem);
+  }
+
+  .hero-lede {
+    margin-top: 16px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
 }

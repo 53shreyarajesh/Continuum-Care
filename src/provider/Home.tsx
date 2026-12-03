@@ -172,6 +172,7 @@ export function ProviderHome() {
   const prepsToday = visits.filter((a) => prepByAppt.has(a.id)).length;
   const left = visits.filter((a) => a.status === 'Scheduled' || a.status === 'Checked in').length;
   const newPreps = preps.filter((p) => !p.reviewedAt && !visits.some((a) => a.id === p.appointmentId));
+  const unreadPreps = preps.filter((p) => !p.reviewedAt);
   const toReview = flagged.filter((c) => !c.reviewedAt);
   const unbooked = referrals.filter((r) => r.status === 'Referred').sort((a, b) => (a.bookBy ?? '9').localeCompare(b.bookBy ?? '9'));
   const unread = threads.filter((t) => t.messages.some((m) => !m.readByClinician));
@@ -194,6 +195,17 @@ export function ProviderHome() {
             {left === 0 ? 'Everyone has been seen. ' : `${plural(left, 'visit')} still to come. `}
             {prepsToday === 0 ? 'No one has sent visit prep yet.' : `${prepsToday} of ${visits.length} sent visit prep, so you can read how they have been before they walk in.`}
           </p>
+          <div className="home-hero-actions">
+            {unreadPreps.length > 0 && (
+              <button type="button" className="btn" onClick={() => setReading(unreadPreps[0])}>
+                Read new visit prep ({unreadPreps.length})
+                <Icon name="arrowRight" />
+              </button>
+            )}
+            <Link className="btn btn-outline" to="/provider/appointments">
+              This week
+            </Link>
+          </div>
         </div>
         <DayLine visits={visits} preps={prepByAppt} />
       </section>
