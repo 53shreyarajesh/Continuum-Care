@@ -6,6 +6,7 @@
 // same PlacesProvider interface and is selected with VITE_PLACES_PROVIDER.
 
 import { config } from '../config';
+import { LINCOLNSHIRE } from '../content/site';
 import { SAMPLE_PLACES, ZIP_CENTERS, type SamplePlace } from './samples';
 
 export type PlaceCategory = 'pharmacy' | 'hospital' | 'doctor';
@@ -53,17 +54,16 @@ const sampleProvider: PlacesProvider = {
   async search({ zip, category, specialty }) {
     await new Promise((r) => setTimeout(r, 350));
     const known = ZIP_CENTERS[zip];
-    // Unknown zip codes still get sample results, measured from Lakeside, and
-    // the note says so plainly.
-    const center = known?.center ?? ZIP_CENTERS['49116'].center;
+    const home = ZIP_CENTERS[LINCOLNSHIRE.zip];
+    const center = known?.center ?? home.center;
     const matches = SAMPLE_PLACES.filter((p: SamplePlace) => p.category === category && (!specialty || p.specialty === specialty));
     const places = matches
       .map(({ at, ...p }) => ({ ...p, distanceMiles: Math.round(miles(center, at) * 10) / 10 }))
       .sort((a, b) => a.distanceMiles - b.distanceMiles)
       .slice(0, 8);
     const note = known
-      ? `Sample listings near ${known.name}. A live map service will replace these.`
-      : `We only have sample listings for the Lakeside area in this demo, so these distances are measured from Lakeside, MI 49116.`;
+      ? `Fictional listings near ${known.name}. The phone number is for CareLink support.`
+      : `Fictional listings near ${home.name}. Distances are measured from ${home.name} ${LINCOLNSHIRE.zip}. The phone number is for CareLink support.`;
     return { places, note };
   },
 };

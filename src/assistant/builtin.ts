@@ -5,7 +5,7 @@
 export interface AssistantContext {
   firstName: string;
   hospital: string;
-  hospitalPhone: string;
+  hospitalPhone?: string;
   nextVisit?: { who: string; when: string; prepHref: string };
 }
 
@@ -18,6 +18,10 @@ export interface Reply {
   text: string;
   flow?: DescribeFlow;
   action?: { label: string; href: string };
+}
+
+function careTeamContact(ctx: AssistantContext): string {
+  return ctx.hospitalPhone ? `${ctx.hospital} at ${ctx.hospitalPhone}` : 'your care team';
 }
 
 const DESCRIBE_QUESTIONS = [
@@ -49,7 +53,7 @@ export function continueDescribe(flow: DescribeFlow, answer: string, ctx: Assist
     ? `You can paste this into My Visit Prep before your visit with ${ctx.nextVisit.who} ${ctx.nextVisit.when}, or send it to your care team now.`
     : 'You can send this to your care team in Messages, or bring it to your next visit.';
   return {
-    text: `Here is a clear way to describe it to your care team:\n\n${note}\n\n${where} If it is getting worse, call ${ctx.hospital} at ${ctx.hospitalPhone} today.`,
+    text: `Here is a clear way to describe it to your care team:\n\n${note}\n\n${where} If it is getting worse, call ${careTeamContact(ctx)} today.`,
     action: { label: 'Send this to my care team', href: `/app/messages?compose=${encodeURIComponent(note)}` },
   };
 }
@@ -66,7 +70,7 @@ const TOPICS: Topic[] = [
   },
   {
     match: /\b(am i (ok|okay|fine|alright|sick)|is (this|it) (serious|bad|normal|dangerous|nothing)|what do i have|do i have|what('?s| is) wrong with me|diagnos\w*)\b/i,
-    reply: (c) => ({ text: `I can’t tell what is causing this or whether it is serious. Only your care team can, after they talk with you and examine you. If it is new, getting worse or worrying you, please call ${c.hospital} at ${c.hospitalPhone} today. If you would like, I can help you describe it first, so the call goes quickly.`, action: { label: 'Help me describe it', href: '#describe' } }),
+    reply: (c) => ({ text: `I can’t tell what is causing this or whether it is serious. Only your care team can, after they talk with you and examine you. If it is new, getting worse or worrying you, please call ${careTeamContact(c)} today. If you would like, I can help you describe it first, so the call goes quickly.`, action: { label: 'Help me describe it', href: '#describe' } }),
   },
   {
     match: /\b(incision|stitches|wound|cut|scar|surgery|after (my )?operation|healing)\b/i,
@@ -78,7 +82,7 @@ const TOPICS: Topic[] = [
   },
   {
     match: /\b(fever|temperature|chills)\b/i,
-    reply: (c) => ({ text: `A fever is a body temperature of 100.4°F (38°C) or higher. Rest, fluids and light clothing help you stay comfortable. Contact your care team at ${c.hospitalPhone} if a fever lasts more than 2 days, reaches 103°F, comes after surgery, or comes with a stiff neck, confusion, a rash or trouble breathing. For those last ones, call 911.` }),
+    reply: (c) => ({ text: `A fever is a body temperature of 100.4°F (38°C) or higher. Rest, fluids and light clothing help you stay comfortable. Contact ${careTeamContact(c)} if a fever lasts more than 2 days, reaches 103°F, comes after surgery, or comes with a stiff neck, confusion, a rash or trouble breathing. For those last ones, call 911.` }),
   },
   {
     match: /\b(constipat\w*|bowel movement|poop|stool)\b/i,
@@ -102,7 +106,7 @@ const TOPICS: Topic[] = [
   },
   {
     match: /\b(cough|cold|flu|sore throat|runny nose|congest\w*)\b/i,
-    reply: (c) => ({ text: `Most colds get better on their own in 7 to 10 days. Rest, fluids, honey for a cough (not for babies under 1) and a humidifier can help. Contact your care team at ${c.hospitalPhone} if you have a fever over 3 days, a cough lasting more than 3 weeks, or you feel worse after starting to get better. Trouble breathing or chest pain needs 911.` }),
+    reply: (c) => ({ text: `Most colds get better on their own in 7 to 10 days. Rest, fluids, honey for a cough (not for babies under 1) and a humidifier can help. Contact ${careTeamContact(c)} if you have a fever over 3 days, a cough lasting more than 3 weeks, or you feel worse after starting to get better. Trouble breathing or chest pain needs 911.` }),
   },
   {
     match: /\b(exercise|walk\w*|activity|lift\w*|work out)\b/i,
@@ -136,6 +140,6 @@ export function builtinReply(text: string, ctx: AssistantContext): Reply {
   }
   for (const t of TOPICS) if (t.match.test(text)) return t.reply(ctx);
   return {
-    text: `I may not have a good answer for that one. I can share general health information, help you describe a symptom, or point you to your care team. For questions about your own care, you can write to them in Messages or call ${ctx.hospital} at ${ctx.hospitalPhone}.`,
+    text: `I may not have a good answer for that one. I can share general health information, help you describe a symptom, or point you to your care team. For questions about your own care, you can write to them in Messages or call ${careTeamContact(ctx)}.`,
   };
 }

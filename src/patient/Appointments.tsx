@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { PageHead } from '../app/AppShell';
 import { Icon } from '../components/Icon';
 import { ChoiceGroup, Dialog, Empty, ErrorState, Field, Loading, useTitle, useToast } from '../components/ui';
+import { SITE } from '../content/site';
 import { addDays, dayIso, daysFromToday, formatDate, formatTime, isoDate, parse, relativeDay, startOfToday, whenPhrase } from '../lib/dates';
 import { useDirectory } from '../lib/directory';
 import { useAsync } from '../lib/useAsync';
@@ -270,14 +271,20 @@ export function BookVisit() {
       <>
         <PageHead eyebrow="Book a referral" title={referral.toName} lede={`${referral.toSpecialty}. ${referral.reason}.`} />
         <section className="panel">
-          <p>{referral.toName} books by phone. Call them and mention your referral from {dir.clinicianName(referral.fromClinicianId)}.</p>
-          {referral.phone && (
-            <p style={{ marginTop: 16 }}>
-              <a className="btn" href={`tel:${referral.phone.replace(/\D/g, '')}`}>
-                <Icon name="phone" />
-                Call {referral.phone}
-              </a>
-            </p>
+          {referral.phone === SITE.phone ? (
+            <p>This sample referral uses the CareLink support number, {referral.phone}.</p>
+          ) : (
+            <>
+              <p>{referral.toName} books by phone. Call them and mention your referral from {dir.clinicianName(referral.fromClinicianId)}.</p>
+              {referral.phone && (
+                <p style={{ marginTop: 16 }}>
+                  <a className="btn" href={`tel:${referral.phone.replace(/[^\d+]/g, '')}`}>
+                    <Icon name="phone" />
+                    Call {referral.phone}
+                  </a>
+                </p>
+              )}
+            </>
           )}
         </section>
       </>

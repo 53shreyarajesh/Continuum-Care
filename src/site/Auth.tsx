@@ -253,7 +253,7 @@ export function SignUp() {
     if (!v.lastName.trim()) e.lastName = 'Enter your last name.';
     if (!v.dateOfBirth) e.dateOfBirth = 'Enter your date of birth. It helps us find your record.';
     else if (new Date(v.dateOfBirth) > new Date()) e.dateOfBirth = 'Date of birth must be in the past.';
-    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = 'Enter an email address like name@example.com.';
+    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = 'Enter a valid email address.';
     if (v.phone.replace(/\D/g, '').length < 10) e.phone = 'Enter a 10-digit phone number.';
     setErrors(e);
     if (Object.keys(e).length) focusFirstError();

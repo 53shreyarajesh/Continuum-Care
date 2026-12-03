@@ -215,7 +215,7 @@ export function Home() {
               <span>
                 {LAKESIDE.address.city}, {LAKESIDE.address.state} {LAKESIDE.address.zip}
               </span>
-              <a href={`tel:${LAKESIDE.phone.replace(/\D/g, '')}`}>{LAKESIDE.phone}</a>
+              <a href={`tel:${LAKESIDE.phone.replace(/[^\d+]/g, '')}`}>CareLink support {LAKESIDE.phone}</a>
             </address>
             <div className="hospital-actions">
               <Link className="btn" to="/signup">

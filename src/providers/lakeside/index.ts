@@ -2,6 +2,7 @@
 // State lives in localStorage so changes (bookings, messages, visit prep,
 // check-ins) persist in this browser. "Reset demo data" in Settings puts it back.
 
+import { SITE } from '../../content/site';
 import { addDays, dayAt, dayIso, daysFromToday, formatDate, formatTime, isoDate, isoDateTime, parse, startOfToday } from '../../lib/dates';
 import type {
   Appointment,
@@ -28,6 +29,10 @@ import { buildSchedule } from './schedule';
 
 const STORE_KEY = 'carelink.lakeside-demo.v2';
 const DEMO_PASSWORD = 'lakeside-demo';
+const DEMO_ACCOUNTS = [
+  { role: 'patient', userId: ROSA_ID, label: 'Rosa Delgado, patient' },
+  { role: 'provider', userId: 'c-okafor', label: 'Dr. Imani Okafor, internal medicine' },
+] as const;
 
 interface Account {
   email: string;
@@ -38,6 +43,7 @@ interface Account {
 
 interface State {
   seededOn: string;
+  contactVersion?: 1;
   patients: Patient[];
   appointments: Appointment[];
   preps: VisitPrep[];
@@ -57,6 +63,7 @@ function seed(): State {
   const { appointments, preps } = buildSchedule();
   return {
     seededOn: isoDate(startOfToday()),
+    contactVersion: 1,
     patients: structuredClone(PATIENTS),
     appointments,
     preps,
@@ -69,11 +76,42 @@ function seed(): State {
     plans: buildRecoveryPlans(appointments),
     checkIns: buildCheckIns(),
     steps: { [`${ROSA_ID}|${dayIso(0)}`]: ['st-levo'] },
-    accounts: [
-      { email: 'rosa.delgado@example.com', role: 'patient', userId: ROSA_ID },
-      { email: 'imani.okafor@lakeside-general.example', role: 'provider', userId: 'c-okafor' },
-    ],
+    accounts: DEMO_ACCOUNTS.map(({ role, userId }) => ({ email: SITE.email, role, userId })),
   };
+}
+
+function updateDemoContacts(saved: State) {
+  const oldPhone = /^\(269\) 555-01\d{2}$/;
+  for (const account of saved.accounts) {
+    if (!account.passwordHash) account.email = SITE.email;
+  }
+  for (const patient of saved.patients) {
+    const sample = PATIENTS.find((p) => p.id === patient.id);
+    if (!sample) continue;
+    const oldEmail = `${sample.firstName}.${sample.lastName}`.toLowerCase().replace(/[^a-z.]/g, '') + '@example.com';
+    if (patient.email === oldEmail) patient.email = sample.email;
+    if (oldPhone.test(patient.phone)) patient.phone = sample.phone;
+    if (oldPhone.test(patient.emergencyContact.phone)) patient.emergencyContact.phone = sample.emergencyContact.phone;
+    const { line1, state, zip } = patient.address;
+    if (line1 === sample.address.line1 && state === 'MI' && /^49(?:106|116|127)$/.test(zip)) {
+      patient.address = { ...sample.address };
+    }
+    patient.surgeries = patient.surgeries.map((surgery) => ({
+      ...surgery,
+      where: sample.surgeries.find((s) => s.name === surgery.name)?.where ?? surgery.where,
+    }));
+  }
+  for (const referral of saved.referrals) {
+    if (referral.phone && oldPhone.test(referral.phone)) referral.phone = SITE.phone;
+  }
+  for (const thread of saved.threads) {
+    for (const message of thread.messages) {
+      if (message.from === 'staff' && /^Hi Owen, the referral is in\. You can call Rehabilitation at \(269\) 555-0158 to pick a time\.$/.test(message.body)) {
+        message.body = `Hi Owen, the referral is in. The demo contact for Rehabilitation is ${SITE.phone}.`;
+      }
+    }
+  }
+  saved.contactVersion = 1;
 }
 
 let state: State | null = null;
@@ -88,6 +126,10 @@ function load(): State {
       // during the demo are kept.
       if (daysFromToday(parsed.seededOn) > -2) {
         state = parsed;
+        if (!parsed.contactVersion) {
+          updateDemoContacts(parsed);
+          save();
+        }
         return state;
       }
       const fresh = seed();
@@ -166,17 +208,18 @@ export const lakesideProvider: CareProvider = {
   listClinicians: (organizationId) => wait(organizationId ? CLINICIANS.filter((c) => c.organizationId === organizationId) : CLINICIANS),
   getClinician: (id) => wait(CLINICIANS.find((c) => c.id === id)),
 
-  demoAccounts: () => [
-    { role: 'patient', email: 'rosa.delgado@example.com', password: DEMO_PASSWORD, label: 'Rosa Delgado, patient' },
-    { role: 'provider', email: 'imani.okafor@lakeside-general.example', password: DEMO_PASSWORD, label: 'Dr. Imani Okafor, internal medicine' },
-  ],
+  demoAccounts: () => DEMO_ACCOUNTS.map(({ role, label }) => ({ role, email: SITE.email, password: DEMO_PASSWORD, label })),
 
   async signIn(role, email, password) {
     const s = load();
-    const account = s.accounts.find((a) => a.email.toLowerCase() === email.trim().toLowerCase() && a.role === role);
-    const ok = account && (account.passwordHash ? account.passwordHash === (await hash(password)) : password === DEMO_PASSWORD);
+    const loginEmail = email.trim().toLowerCase();
+    const accounts = s.accounts.filter((a) => a.email.toLowerCase() === loginEmail && a.role === role);
+    const registered = accounts.find((a) => a.passwordHash);
+    const account = registered && registered.passwordHash === await hash(password)
+      ? registered
+      : accounts.find((a) => !a.passwordHash && password === DEMO_PASSWORD);
     await wait(null, 350);
-    if (!account || !ok) throw new Error('That email and password do not match an account. Check them and try again.');
+    if (!account) throw new Error('That email and password do not match an account. Check them and try again.');
     return sessionFor(account, s);
   },
 

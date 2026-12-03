@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ChoiceGroup, Field, useTitle } from '../components/ui';
 import { Icon } from '../components/Icon';
-import { SITE } from '../content/site';
+import { LINCOLNSHIRE, SITE } from '../content/site';
 import { places, type PlaceCategory, type PlacesResult } from '../places';
 
 const TOPICS = ['My account', 'Connecting my hospital or clinic', 'Privacy and my information', 'Something else'];
@@ -32,7 +32,7 @@ export function Contact() {
               <div>
                 <dt>Phone</dt>
                 <dd>
-                  <a href={`tel:${SITE.phone.replace(/\D/g, '')}`}>{SITE.phone}</a>
+                  <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a>
                 </dd>
               </div>
               <div>
@@ -91,7 +91,7 @@ function ContactForm() {
     e.preventDefault();
     const next: Record<string, string> = {};
     if (!values.name.trim()) next.name = 'Enter your name so we know who to reply to.';
-    if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = 'Enter an email address like name@example.com.';
+    if (!/^\S+@\S+\.\S+$/.test(values.email.trim())) next.email = 'Enter a valid email address.';
     if (values.message.trim().length < 10) next.message = 'Tell us a little more, at least a sentence.';
     setErrors(next);
     if (Object.keys(next).length) {
@@ -167,7 +167,7 @@ const CATEGORIES: { value: PlaceCategory; label: string }[] = [
 ];
 
 function LocationFinder() {
-  const [zip, setZip] = useState('49116');
+  const [zip, setZip] = useState(LINCOLNSHIRE.zip);
   const [category, setCategory] = useState<PlaceCategory>('pharmacy');
   const [specialty, setSpecialty] = useState('');
   const [zipError, setZipError] = useState('');
@@ -184,7 +184,7 @@ function LocationFinder() {
   async function search(e?: FormEvent) {
     e?.preventDefault();
     if (!/^\d{5}$/.test(zip.trim())) {
-      setZipError('Enter a 5-digit zip code, like 49116.');
+      setZipError(`Enter a 5-digit zip code, like ${LINCOLNSHIRE.zip}.`);
       document.getElementById('finder-zip')?.focus();
       return;
     }
@@ -267,7 +267,7 @@ function LocationFinder() {
                         </span>
                       </p>
                       <p className="place-meta">
-                        <a href={`tel:${p.phone.replace(/\D/g, '')}`}>
+                        <a href={`tel:${p.phone.replace(/[^\d+]/g, '')}`}>
                           <Icon name="phone" />
                           {p.phone}
                         </a>

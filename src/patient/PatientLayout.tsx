@@ -8,7 +8,7 @@ import { useSession } from '../lib/auth';
 import { daysFromToday, formatDate, formatTime, stamp } from '../lib/dates';
 import { useDirectory } from '../lib/directory';
 import { useAsync } from '../lib/useAsync';
-import { provider, type Appointment, type Notification, type Patient } from '../providers';
+import { careTeamPhone, provider, type Appointment, type Notification, type Patient } from '../providers';
 
 interface PatientData {
   patient: Patient;
@@ -142,7 +142,7 @@ export function PatientLayout() {
             context={{
               firstName: value.patient.preferredName ?? value.patient.firstName,
               hospital: org.name,
-              hospitalPhone: org.phone,
+              hospitalPhone: careTeamPhone(org),
               nextVisit: next
                 ? { who: dir.clinicianName(next.clinicianId), when: `on ${formatDate(next.start, 'long')} at ${formatTime(next.start)}`, prepHref: `/app/visit-prep/${next.id}` }
                 : undefined,

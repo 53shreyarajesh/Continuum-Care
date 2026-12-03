@@ -77,7 +77,7 @@ export function CareAssistant({ context }: { context: AssistantContext }) {
     void send(draft);
   }
 
-  const phone = context.hospitalPhone.replace(/\D/g, '');
+  const phone = context.hospitalPhone?.replace(/[^\d+]/g, '');
 
   return (
     <>
@@ -141,7 +141,7 @@ export function CareAssistant({ context }: { context: AssistantContext }) {
                     Call or text 988
                   </a>
                 )}
-                {m.urgency === 'urgent' && (
+                {m.urgency === 'urgent' && phone && (
                   <a className="btn btn-sm bubble-call" href={`tel:${phone}`}>
                     <Icon name="phone" />
                     Call {context.hospitalPhone}

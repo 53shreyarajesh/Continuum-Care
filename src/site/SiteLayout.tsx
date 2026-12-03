@@ -117,7 +117,7 @@ function SiteFooter() {
               {SITE.address.map((l) => (
                 <span key={l}>{l}</span>
               ))}
-              <a href={`tel:${SITE.phone.replace(/\D/g, '')}`}>{SITE.phone}</a>
+              <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a>
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
               <span className="footer-dim">{SITE.hours}</span>
             </address>

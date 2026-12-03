@@ -1,3 +1,4 @@
+import { SITE } from '../../content/site';
 import { dayAt, dayIso } from '../../lib/dates';
 import type {
   Appointment,
@@ -120,12 +121,12 @@ export function buildReferrals(appointments: Appointment[]): Referral[] {
   const find = (pid: string, cid: string) => appointments.find((a) => a.patientId === pid && a.clinicianId === cid && a.status === 'Scheduled')?.id;
   return [
     { id: 'r-rosa-surg', patientId: ROSA_ID, fromClinicianId: 'c-okafor', toSpecialty: 'General surgery', toClinicianId: 'c-reyes', toName: 'Dr. Daniel Reyes', toOrganization: 'Lakeside General Hospital', reason: 'Wound check after appendix surgery', referredOn: dayIso(-10), status: 'Booked', appointmentId: find(ROSA_ID, 'c-reyes') },
-    { id: 'r-rosa-gi', patientId: ROSA_ID, fromClinicianId: 'c-okafor', toSpecialty: 'Gastroenterology', toClinicianId: 'c-whitfield', toName: 'Dr. Grace Whitfield', toOrganization: 'Lakeside General Hospital', reason: 'Screening colonoscopy: father had colon cancer at 61', referredOn: dayIso(-224), status: 'Referred', bookBy: dayIso(60), phone: '(269) 555-0144' },
+    { id: 'r-rosa-gi', patientId: ROSA_ID, fromClinicianId: 'c-okafor', toSpecialty: 'Gastroenterology', toClinicianId: 'c-whitfield', toName: 'Dr. Grace Whitfield', toOrganization: 'Lakeside General Hospital', reason: 'Screening colonoscopy: father had colon cancer at 61', referredOn: dayIso(-224), status: 'Referred', bookBy: dayIso(60), phone: SITE.phone },
     { id: 'r-rosa-diet', patientId: ROSA_ID, fromClinicianId: 'c-okafor', toSpecialty: 'Nutrition', toClinicianId: 'c-brooks', toName: 'Nadia Brooks, RD', toOrganization: 'Lakeside General Hospital', reason: 'Lower-salt eating for blood pressure', referredOn: dayIso(-120), status: 'Referred' },
     { id: 'r-rosa-mammo', patientId: ROSA_ID, fromClinicianId: 'c-okafor', toSpecialty: 'Imaging', toName: 'Lakeside Breast Imaging', toOrganization: 'Lakeside General Hospital', reason: 'Screening mammogram', referredOn: dayIso(-224), status: 'Completed' },
     { id: 'r-carter-ortho', patientId: 'p-carter', fromClinicianId: 'c-okafor', toSpecialty: 'Orthopedics', toClinicianId: 'c-lindqvist', toName: 'Dr. Thomas Lindqvist', toOrganization: 'Lakeside General Hospital', reason: 'Right knee meniscus tear, locking', referredOn: dayIso(-26), status: 'Referred', bookBy: dayIso(-5) },
     { id: 'r-gallagher-pt', patientId: 'p-gallagher', fromClinicianId: 'c-okafor', toSpecialty: 'Physical therapy', toClinicianId: 'c-adeyemi', toName: 'Tolu Adeyemi, PT', toOrganization: 'Lakeside General Hospital', reason: 'Low back pain with sciatica', referredOn: dayIso(-40), status: 'Referred', bookBy: dayIso(-26) },
-    { id: 'r-watanabe-pod', patientId: 'p-watanabe', fromClinicianId: 'c-okafor', toSpecialty: 'Podiatry', toName: 'Lakeshore Foot and Ankle', toOrganization: 'Lakeshore Foot and Ankle', reason: 'Diabetic foot care, reduced feeling', referredOn: dayIso(-88), status: 'Referred', bookBy: dayIso(-58), phone: '(269) 555-0129' },
+    { id: 'r-watanabe-pod', patientId: 'p-watanabe', fromClinicianId: 'c-okafor', toSpecialty: 'Podiatry', toName: 'Lakeshore Foot and Ankle', toOrganization: 'Lakeshore Foot and Ankle', reason: 'Diabetic foot care, reduced feeling', referredOn: dayIso(-88), status: 'Referred', bookBy: dayIso(-58), phone: SITE.phone },
     { id: 'r-watanabe-eye', patientId: 'p-watanabe', fromClinicianId: 'c-okafor', toSpecialty: 'Ophthalmology', toName: 'Lakeshore Eye Center', toOrganization: 'Lakeshore Eye Center', reason: 'Yearly diabetic eye exam', referredOn: dayIso(-88), status: 'Completed' },
     { id: 'r-voss-rehab', patientId: 'p-voss', fromClinicianId: 'c-okafor', toSpecialty: 'Pulmonary rehab', toName: 'Lung and Breathing Clinic rehab', toOrganization: 'Lakeside General Hospital', reason: 'COPD after October flare', referredOn: dayIso(-35), status: 'Referred' },
     { id: 'r-ortega-diet', patientId: 'p-ortega', fromClinicianId: 'c-okafor', toSpecialty: 'Nutrition', toClinicianId: 'c-brooks', toName: 'Nadia Brooks, RD', toOrganization: 'Lakeside General Hospital', reason: 'Prediabetes and blood pressure', referredOn: dayIso(-41), status: 'Booked', appointmentId: find('p-ortega', 'c-brooks') },
@@ -277,7 +278,7 @@ export function buildThreads(): MessageThread[] {
       subject: 'Physical therapy',
       messages: [
         msg('patient', 'Owen Gallagher', dayAt(-12, '17:02'), 'Nobody from physical therapy has called me yet. Is there a number I should call?'),
-        msg('staff', 'Janet Mills, RN, for Dr. Okafor', dayAt(-11, '09:30'), 'Hi Owen, the referral is in. You can call Rehabilitation at (269) 555-0158 to pick a time.'),
+        msg('staff', 'Janet Mills, RN, for Dr. Okafor', dayAt(-11, '09:30'), `Hi Owen, the referral is in. The demo contact for Rehabilitation is ${SITE.phone}.`),
       ],
     },
   ];

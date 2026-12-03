@@ -1,8 +1,9 @@
+import { LINCOLNSHIRE, SITE } from '../../content/site';
 import { dayIso } from '../../lib/dates';
 import type { Allergy, Condition, FamilyHistoryItem, Insurance, Medication, Patient, Surgery } from '../types';
 
 // Fictional patients of Lakeside General Hospital. Any resemblance to real
-// people is a coincidence. Emails use example.com, which is reserved.
+// people is a coincidence.
 
 type Seed = Omit<Patient, 'organizationId' | 'immunizations' | 'insurance' | 'address' | 'email' | 'language'> & {
   street: string;
@@ -58,8 +59,8 @@ function build(s: Seed): Patient {
   return {
     ...rest,
     organizationId: 'org-lakeside',
-    email: `${s.firstName}.${s.lastName}`.toLowerCase().replace(/[^a-z.]/g, '') + '@example.com',
-    address: { line1: street, city: city ?? 'Lakeside', state: 'MI', zip: zip ?? '49116' },
+    email: SITE.email,
+    address: { ...LINCOLNSHIRE, line1: street, city: city ?? LINCOLNSHIRE.city, zip: zip ?? LINCOLNSHIRE.zip },
     language: language ?? 'English',
     insurance: [insurance],
     immunizations: immunizations ?? [
@@ -81,10 +82,10 @@ const seeds: Seed[] = [
     dateOfBirth: '1979-04-18',
     sex: 'Female',
     pronouns: 'she/her',
-    phone: '(269) 555-0118',
+    phone: SITE.phone,
     street: '1142 Willow Bend Court',
     language: 'English and Spanish',
-    emergencyContact: { name: 'Miguel Delgado', relationship: 'Husband', phone: '(269) 555-0119' },
+    emergencyContact: { name: 'Miguel Delgado', relationship: 'Husband', phone: SITE.phone },
     primaryClinicianId: 'c-okafor',
     allergies: [allergy('Penicillin', 'Hives and itching'), allergy('Adhesive bandages', 'Skin redness', 'Mild')],
     conditions: [
@@ -93,7 +94,7 @@ const seeds: Seed[] = [
       cond('Seasonal allergies', '2005', 'Managed'),
       cond('Appendicitis', dayIso(-12).slice(0, 7), 'Resolved', 'Appendix removed by laparoscopy.'),
     ],
-    surgeries: [surg('Laparoscopic appendectomy', dayIso(-12)), surg('Cesarean delivery', '2009-08-03', 'Bronson Lakeview Hospital')],
+    surgeries: [surg('Laparoscopic appendectomy', dayIso(-12)), surg('Cesarean delivery', '2009-08-03', 'Lakeside General Hospital')],
     familyHistory: [
       fam('Father', 'Colon cancer', 'Diagnosed at 61, treated, living.'),
       fam('Mother', 'Type 2 diabetes and high blood pressure'),
@@ -115,8 +116,8 @@ const seeds: Seed[] = [
     memberSuffix: '48213-776-01',
   },
   {
-    id: 'p-brennan', mrn: 'LGH-0011582', firstName: 'Walter', lastName: 'Brennan', dateOfBirth: '1952-02-09', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0124',
-    street: '27 Orchard Lane', emergencyContact: { name: 'Joan Brennan', relationship: 'Wife', phone: '(269) 555-0125' }, primaryClinicianId: 'c-okafor',
+    id: 'p-brennan', mrn: 'LGH-0011582', firstName: 'Walter', lastName: 'Brennan', dateOfBirth: '1952-02-09', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '27 Orchard Lane', emergencyContact: { name: 'Joan Brennan', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Sulfa drugs', 'Rash')],
     conditions: [cond('Heart failure with reduced pumping (EF 35%)', '2022', 'Active'), cond('Atrial fibrillation', '2021'), cond('Type 2 diabetes', '2014'), cond('Chronic kidney disease, stage 3a', '2023')],
     surgeries: [surg('Pacemaker and defibrillator (ICD) placement', '2023-03-17'), surg('Right knee replacement', '2016-10-05')],
@@ -134,8 +135,8 @@ const seeds: Seed[] = [
     immunizations: [{ name: 'Influenza, high dose', date: dayIso(-61) }, { name: 'Pneumococcal (PCV20)', date: '2024-10-02' }, { name: 'Shingles (2 doses)', date: '2022-05-19' }],
   },
   {
-    id: 'p-rahman', mrn: 'LGH-0072340', firstName: 'Aisha', lastName: 'Rahman', dateOfBirth: '1992-07-23', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0131',
-    street: '308 Lakeview Terrace, Apt 4', emergencyContact: { name: 'Farid Rahman', relationship: 'Brother', phone: '(269) 555-0132' }, primaryClinicianId: 'c-okafor',
+    id: 'p-rahman', mrn: 'LGH-0072340', firstName: 'Aisha', lastName: 'Rahman', dateOfBirth: '1992-07-23', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '308 Lakeview Terrace, Apt 4', emergencyContact: { name: 'Farid Rahman', relationship: 'Brother', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Cats', 'Wheezing, itchy eyes'), allergy('Aspirin', 'Wheezing', 'Severe')],
     conditions: [cond('Asthma, moderate persistent', 'Childhood', 'Active'), cond('Allergic rhinitis', '2010')],
     surgeries: [],
@@ -150,8 +151,8 @@ const seeds: Seed[] = [
     summary: 'Asthma; using rescue inhaler more since the cold weather.', plan: 'net', memberSuffix: '72340-118-02',
   },
   {
-    id: 'p-ortega', mrn: 'LGH-0039917', firstName: 'Luis', lastName: 'Ortega', dateOfBirth: '1974-11-30', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0136',
-    street: '1920 Pine Hollow Road', city: 'Bridgman', zip: '49106', language: 'Spanish', emergencyContact: { name: 'Carmen Ortega', relationship: 'Wife', phone: '(269) 555-0137' }, primaryClinicianId: 'c-okafor',
+    id: 'p-ortega', mrn: 'LGH-0039917', firstName: 'Luis', lastName: 'Ortega', dateOfBirth: '1974-11-30', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '1920 Pine Hollow Road', city: 'Buffalo Grove', zip: '60089', language: 'Spanish', emergencyContact: { name: 'Carmen Ortega', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('High blood pressure', '2018', 'Active', 'Not at goal on two medicines.'), cond('High cholesterol', '2018'), cond('Prediabetes', '2024', 'Active')],
     surgeries: [surg('Hernia repair, left groin', '2011-02-22')],
@@ -166,8 +167,8 @@ const seeds: Seed[] = [
     summary: 'Blood pressure not at goal; prediabetes. Prefers Spanish.', plan: 'lhp', memberSuffix: '39917-552-01',
   },
   {
-    id: 'p-feldman', mrn: 'LGH-0081266', firstName: 'Hannah', lastName: 'Feldman', dateOfBirth: '1997-03-05', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0141',
-    street: '64 Beacon Street', emergencyContact: { name: 'Ruth Feldman', relationship: 'Mother', phone: '(269) 555-0142' }, primaryClinicianId: 'c-okafor',
+    id: 'p-feldman', mrn: 'LGH-0081266', firstName: 'Hannah', lastName: 'Feldman', dateOfBirth: '1997-03-05', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '64 Beacon Street', emergencyContact: { name: 'Ruth Feldman', relationship: 'Mother', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Migraine without aura', '2015', 'Active', 'About 6 headache days a month.'), cond('Iron deficiency', '2025', 'Managed')],
     surgeries: [surg('Wisdom teeth removal', '2016-06-14', 'Northside Dental')],
@@ -182,8 +183,8 @@ const seeds: Seed[] = [
     summary: 'Migraines, more frequent on night shifts.', plan: 'glm', memberSuffix: '81266-004-01',
   },
   {
-    id: 'p-watanabe', mrn: 'LGH-0027705', firstName: 'Kenji', lastName: 'Watanabe', dateOfBirth: '1965-08-14', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0146',
-    street: '3301 Shoreline Drive', emergencyContact: { name: 'Emi Watanabe', relationship: 'Wife', phone: '(269) 555-0147' }, primaryClinicianId: 'c-okafor',
+    id: 'p-watanabe', mrn: 'LGH-0027705', firstName: 'Kenji', lastName: 'Watanabe', dateOfBirth: '1965-08-14', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '3301 Shoreline Drive', emergencyContact: { name: 'Emi Watanabe', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Shellfish', 'Lip swelling', 'Severe')],
     conditions: [cond('Type 2 diabetes', '2012', 'Active', 'A1c 7.9% last quarter.'), cond('Diabetic nerve changes in both feet', '2021'), cond('High cholesterol', '2012')],
     surgeries: [],
@@ -199,8 +200,8 @@ const seeds: Seed[] = [
     summary: 'Diabetes with foot nerve changes; A1c up to 7.9%.', plan: 'net', memberSuffix: '27705-310-01',
   },
   {
-    id: 'p-voss', mrn: 'LGH-0009431', firstName: 'Eleanor', lastName: 'Voss', dateOfBirth: '1958-12-01', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0151',
-    street: '12 Heron Point', city: 'Stevensville', zip: '49127', emergencyContact: { name: 'Clara Voss-Martin', relationship: 'Daughter', phone: '(269) 555-0152' }, primaryClinicianId: 'c-okafor',
+    id: 'p-voss', mrn: 'LGH-0009431', firstName: 'Eleanor', lastName: 'Voss', dateOfBirth: '1958-12-01', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '12 Heron Point', city: 'Vernon Hills', zip: '60061', emergencyContact: { name: 'Clara Voss-Martin', relationship: 'Daughter', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Codeine', 'Vomiting')],
     conditions: [cond('COPD', '2017', 'Active', 'Uses 2 liters of oxygen at night.'), cond('Osteoporosis', '2020'), cond('Anxiety', '2018')],
     surgeries: [surg('Left wrist fracture repair', '2020-01-28')],
@@ -216,8 +217,8 @@ const seeds: Seed[] = [
     summary: 'COPD on night oxygen; two flare-ups this year.', plan: 'hap', memberSuffix: '0943-118-55',
   },
   {
-    id: 'p-gallagher', mrn: 'LGH-0090148', firstName: 'Owen', lastName: 'Gallagher', dateOfBirth: '1990-05-27', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0156',
-    street: '455 Ferry Street', emergencyContact: { name: 'Megan Gallagher', relationship: 'Wife', phone: '(269) 555-0157' }, primaryClinicianId: 'c-okafor',
+    id: 'p-gallagher', mrn: 'LGH-0090148', firstName: 'Owen', lastName: 'Gallagher', dateOfBirth: '1990-05-27', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '455 Ferry Street', emergencyContact: { name: 'Megan Gallagher', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Low back pain with right leg pain', dayIso(-40).slice(0, 7), 'Active'), cond('Mild sleep apnea', '2024')],
     surgeries: [surg('ACL reconstruction, right knee', '2012-09-10', 'Lakeside General Hospital')],
@@ -231,8 +232,8 @@ const seeds: Seed[] = [
     summary: 'Back pain into the right leg for 6 weeks; PT referral.', plan: 'lhp', memberSuffix: '90148-021-03',
   },
   {
-    id: 'p-santos', mrn: 'LGH-0033872', firstName: 'Beatriz', lastName: 'Santos', dateOfBirth: '1962-09-19', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0161',
-    street: '780 Cherry Street', language: 'Portuguese and English', emergencyContact: { name: 'Paulo Santos', relationship: 'Son', phone: '(269) 555-0162' }, primaryClinicianId: 'c-okafor',
+    id: 'p-santos', mrn: 'LGH-0033872', firstName: 'Beatriz', lastName: 'Santos', dateOfBirth: '1962-09-19', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '780 Cherry Street', language: 'Portuguese and English', emergencyContact: { name: 'Paulo Santos', relationship: 'Son', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Latex', 'Itchy rash', 'Mild')],
     conditions: [cond('Osteoarthritis, both knees', '2019', 'Active', 'Left worse than right.'), cond('Obesity', '2015'), cond('Acid reflux', '2017')],
     surgeries: [surg('Gallbladder removal', '2014-04-03')],
@@ -247,8 +248,8 @@ const seeds: Seed[] = [
     summary: 'Knee osteoarthritis; considering injections or a surgical opinion.', plan: 'glm', memberSuffix: '33872-640-01',
   },
   {
-    id: 'p-mehta', mrn: 'LGH-0064519', firstName: 'Arjun', lastName: 'Mehta', dateOfBirth: '1976-01-08', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0166',
-    street: '219 Sandpiper Way', emergencyContact: { name: 'Kavya Mehta', relationship: 'Wife', phone: '(269) 555-0167' }, primaryClinicianId: 'c-okafor',
+    id: 'p-mehta', mrn: 'LGH-0064519', firstName: 'Arjun', lastName: 'Mehta', dateOfBirth: '1976-01-08', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '219 Sandpiper Way', emergencyContact: { name: 'Kavya Mehta', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Acid reflux (GERD)', '2020', 'Active'), cond('Fatty liver', '2024', 'Active', 'Seen on ultrasound.')],
     surgeries: [],
@@ -259,8 +260,8 @@ const seeds: Seed[] = [
     summary: 'Reflux despite daily medicine; fatty liver on ultrasound.', plan: 'net', memberSuffix: '64519-882-01',
   },
   {
-    id: 'p-lindgren', mrn: 'LGH-0097320', firstName: 'Nora', lastName: 'Lindgren', dateOfBirth: '2002-10-11', sex: 'Female', pronouns: 'she/they', phone: '(269) 555-0171',
-    street: '15 College Avenue, Unit 2B', emergencyContact: { name: 'Erik Lindgren', relationship: 'Father', phone: '(269) 555-0172' }, primaryClinicianId: 'c-okafor',
+    id: 'p-lindgren', mrn: 'LGH-0097320', firstName: 'Nora', lastName: 'Lindgren', dateOfBirth: '2002-10-11', sex: 'Female', pronouns: 'she/they', phone: SITE.phone,
+    street: '15 College Avenue, Unit 2B', emergencyContact: { name: 'Erik Lindgren', relationship: 'Father', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Trouble sleeping', '2026', 'Active'), cond('Anxiety', '2026', 'Active')],
     surgeries: [],
@@ -271,8 +272,8 @@ const seeds: Seed[] = [
     summary: 'New patient. Sleep and anxiety.', plan: 'glm', memberSuffix: '97320-551-04',
   },
   {
-    id: 'p-oconnell', mrn: 'LGH-0004487', firstName: 'Margaret', lastName: "O'Connell", preferredName: 'Peggy', dateOfBirth: '1947-06-22', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0176',
-    street: '5 Lighthouse Road', emergencyContact: { name: "Sean O'Connell", relationship: 'Son', phone: '(269) 555-0177' }, primaryClinicianId: 'c-okafor',
+    id: 'p-oconnell', mrn: 'LGH-0004487', firstName: 'Margaret', lastName: "O'Connell", preferredName: 'Peggy', dateOfBirth: '1947-06-22', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '5 Lighthouse Road', emergencyContact: { name: "Sean O'Connell", relationship: 'Son', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Morphine', 'Confusion')],
     conditions: [cond('Left hip replacement, recovering', dayIso(-21).slice(0, 7), 'Active'), cond('High blood pressure', '2005'), cond('Mild memory changes', '2024')],
     surgeries: [surg('Left total hip replacement', dayIso(-21)), surg('Cataract surgery, both eyes', '2019-03-11', 'Lakeshore Eye Center')],
@@ -287,8 +288,8 @@ const seeds: Seed[] = [
     summary: 'Three weeks after left hip replacement; walker at home.', plan: 'hap', memberSuffix: '0448-771-20',
   },
   {
-    id: 'p-carter', mrn: 'LGH-0058821', firstName: 'DeShawn', lastName: 'Carter', dateOfBirth: '1985-12-17', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0181',
-    street: '902 Riverside Drive', emergencyContact: { name: 'Tasha Carter', relationship: 'Wife', phone: '(269) 555-0182' }, primaryClinicianId: 'c-okafor',
+    id: 'p-carter', mrn: 'LGH-0058821', firstName: 'DeShawn', lastName: 'Carter', dateOfBirth: '1985-12-17', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '902 Riverside Drive', emergencyContact: { name: 'Tasha Carter', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Right knee meniscus tear', dayIso(-30).slice(0, 7), 'Active'), cond('Sickle cell trait', 'Birth', 'Managed')],
     surgeries: [],
@@ -299,8 +300,8 @@ const seeds: Seed[] = [
     summary: 'Torn meniscus, right knee. Orthopedics referral not yet booked.', plan: 'lhp', memberSuffix: '58821-390-01',
   },
   {
-    id: 'p-chen', mrn: 'LGH-0041190', firstName: 'Mei', lastName: 'Chen', dateOfBirth: '1971-04-02', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0186',
-    street: '48 Dunes Edge Lane', language: 'English and Mandarin', emergencyContact: { name: 'David Chen', relationship: 'Husband', phone: '(269) 555-0187' }, primaryClinicianId: 'c-okafor',
+    id: 'p-chen', mrn: 'LGH-0041190', firstName: 'Mei', lastName: 'Chen', dateOfBirth: '1971-04-02', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '48 Dunes Edge Lane', language: 'English and Mandarin', emergencyContact: { name: 'David Chen', relationship: 'Husband', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Breast cancer, left, treated', '2021', 'Resolved', 'Surgery and radiation; no sign of return.'), cond('Low thyroid after radiation', '2022')],
     surgeries: [surg('Left breast lumpectomy', '2021-05-06')],
@@ -315,8 +316,8 @@ const seeds: Seed[] = [
     summary: 'Breast cancer survivor, five years out; yearly imaging.', plan: 'glm', memberSuffix: '41190-232-01',
   },
   {
-    id: 'p-nowak', mrn: 'LGH-0019843', firstName: 'Tomasz', lastName: 'Nowak', dateOfBirth: '1968-03-28', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0191',
-    street: '617 Elm Street', language: 'Polish and English', emergencyContact: { name: 'Anna Nowak', relationship: 'Wife', phone: '(269) 555-0192' }, primaryClinicianId: 'c-okafor',
+    id: 'p-nowak', mrn: 'LGH-0019843', firstName: 'Tomasz', lastName: 'Nowak', dateOfBirth: '1968-03-28', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '617 Elm Street', language: 'Polish and English', emergencyContact: { name: 'Anna Nowak', relationship: 'Wife', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Iodine contrast dye', 'Hives')],
     conditions: [cond('Heart attack, treated with a stent', dayIso(-75).slice(0, 7), 'Active'), cond('High cholesterol', '2015'), cond('Former smoker', '2025', 'Resolved')],
     surgeries: [surg('Coronary stent, LAD artery', dayIso(-75))],
@@ -332,8 +333,8 @@ const seeds: Seed[] = [
     summary: 'Heart attack and stent 10 weeks ago; in cardiac rehab.', plan: 'glm', memberSuffix: '19843-415-01',
   },
   {
-    id: 'p-haddad', mrn: 'LGH-0052296', firstName: 'Fatima', lastName: 'Haddad', dateOfBirth: '1981-08-09', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0196',
-    street: '1300 Marina Boulevard', language: 'Arabic and English', emergencyContact: { name: 'Omar Haddad', relationship: 'Husband', phone: '(269) 555-0197' }, primaryClinicianId: 'c-okafor',
+    id: 'p-haddad', mrn: 'LGH-0052296', firstName: 'Fatima', lastName: 'Haddad', dateOfBirth: '1981-08-09', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: '1300 Marina Boulevard', language: 'Arabic and English', emergencyContact: { name: 'Omar Haddad', relationship: 'Husband', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [],
     conditions: [cond('Overactive thyroid (Graves disease)', '2025', 'Active'), cond('Iron deficiency', '2023')],
     surgeries: [],
@@ -347,11 +348,11 @@ const seeds: Seed[] = [
     summary: 'Graves disease; heart rate still high on methimazole.', plan: 'lhp', memberSuffix: '52296-090-01',
   },
   {
-    id: 'p-abernathy', mrn: 'LGH-0002261', firstName: 'Ruth', lastName: 'Abernathy', dateOfBirth: '1941-11-14', sex: 'Female', pronouns: 'she/her', phone: '(269) 555-0102',
-    street: 'Harborview Senior Living, Room 214', emergencyContact: { name: 'Linda Abernathy', relationship: 'Daughter', phone: '(269) 555-0103' }, primaryClinicianId: 'c-okafor',
+    id: 'p-abernathy', mrn: 'LGH-0002261', firstName: 'Ruth', lastName: 'Abernathy', dateOfBirth: '1941-11-14', sex: 'Female', pronouns: 'she/her', phone: SITE.phone,
+    street: 'Harborview Senior Living, Room 214', emergencyContact: { name: 'Linda Abernathy', relationship: 'Daughter', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Penicillin', 'Swelling of the throat', 'Severe')],
     conditions: [cond('Atrial fibrillation', '2015'), cond('Macular degeneration', '2018'), cond('Recurring urinary infections', '2024', 'Active')],
-    surgeries: [surg('Hysterectomy', '1988-05-02', 'Mercy Hospital')],
+    surgeries: [surg('Hysterectomy', '1988-05-02', 'Libertyville Community Hospital')],
     familyHistory: [fam('Brother', 'Heart failure')],
     medications: [
       med('m-ra-1', 'Apixaban', '2.5 mg tablet', '1 tablet twice a day', 'Prevent stroke (AFib)', '2019-01-04', 'Active', 'c-raman'),
@@ -363,8 +364,8 @@ const seeds: Seed[] = [
     summary: 'Age 85, AFib; urine infection in October.', plan: 'hap', memberSuffix: '0226-099-11',
   },
   {
-    id: 'p-wright', mrn: 'LGH-0101957', firstName: 'Jamal', lastName: 'Wright', dateOfBirth: '2007-02-03', sex: 'Male', pronouns: 'he/him', phone: '(269) 555-0106',
-    street: '24 Spruce Court', emergencyContact: { name: 'Denise Wright', relationship: 'Mother', phone: '(269) 555-0107' }, primaryClinicianId: 'c-okafor',
+    id: 'p-wright', mrn: 'LGH-0101957', firstName: 'Jamal', lastName: 'Wright', dateOfBirth: '2007-02-03', sex: 'Male', pronouns: 'he/him', phone: SITE.phone,
+    street: '24 Spruce Court', emergencyContact: { name: 'Denise Wright', relationship: 'Mother', phone: SITE.phone }, primaryClinicianId: 'c-okafor',
     allergies: [allergy('Peanuts', 'Throat tightness', 'Severe')],
     conditions: [cond('Peanut allergy', 'Childhood', 'Active', 'Carries epinephrine.'), cond('Exercise-induced asthma', '2019')],
     surgeries: [],

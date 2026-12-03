@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router';
+import { SITE } from '../content/site';
 import { provider, type Role, type Session, type SignUpDetails } from '../providers';
 
 // The session lives in sessionStorage, so closing the browser signs you out.
@@ -17,8 +18,8 @@ const AuthContext = createContext<Auth | null>(null);
 // Development only: ?as=patient or ?as=provider opens a portal as the demo
 // account, so screenshot tools can reach signed-in pages.
 const DEV_SESSIONS: Record<string, Session> = {
-  patient: { role: 'patient', userId: 'p-rosa', displayName: 'Rosa Delgado', email: 'rosa.delgado@example.com' },
-  provider: { role: 'provider', userId: 'c-okafor', displayName: 'Dr. Imani Okafor', email: 'imani.okafor@lakeside-general.example' },
+  patient: { role: 'patient', userId: 'p-rosa', displayName: 'Rosa Delgado', email: SITE.email },
+  provider: { role: 'provider', userId: 'c-okafor', displayName: 'Dr. Imani Okafor', email: SITE.email },
 };
 
 function stored(): Session | null {
@@ -26,7 +27,11 @@ function stored(): Session | null {
   if (as && DEV_SESSIONS[as]) return DEV_SESSIONS[as];
   try {
     const raw = sessionStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Session) : null;
+    const session = raw ? (JSON.parse(raw) as Session) : null;
+    if (provider.id === 'lakeside-demo' && session && DEV_SESSIONS[session.role]?.userId === session.userId) {
+      return { ...session, email: SITE.email };
+    }
+    return session;
   } catch {
     return null;
   }
