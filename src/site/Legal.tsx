@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Icon } from '../components/Icon';
 import { useTitle } from '../components/ui';
 import { SITE } from '../content/site';
 
@@ -15,13 +14,7 @@ function PolicyPage({ title, lede, children }: { title: string; lede: string; ch
         </div>
       </section>
       <section className="section">
-        <div className="wrap prose">
-          <p className="notice notice-attention">
-            <Icon name="info" />
-            <span>This is placeholder text for the CareLink demo. Have it reviewed before launch.</span>
-          </p>
-          {children}
-        </div>
+        <div className="wrap prose">{children}</div>
       </section>
     </>
   );
