@@ -1,22 +1,9 @@
-import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { Icon } from '../components/Icon';
 import { useTitle } from '../components/ui';
+import { usePauseOffscreen } from '../lib/usePauseOffscreen';
 import { PHOTOS } from '../content/photoCredits';
 import { LAKESIDE, ORGANIZATIONS } from '../providers/lakeside/directory';
-
-/** Pause the looping parts of the signature while they are off screen. */
-function usePauseOffscreen<T extends Element>() {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(([entry]) => el.classList.toggle('is-paused', !entry.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return ref;
-}
 
 export function Home() {
   useTitle('');

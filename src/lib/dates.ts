@@ -102,3 +102,13 @@ export function greeting(): string {
   if (h < 18) return 'Good afternoon';
   return 'Good evening';
 }
+
+/** For sentences: "today", "tomorrow", "in 6 days", "on Wednesday, December 16". */
+export function whenPhrase(v: string): string {
+  const n = daysFromToday(v);
+  if (n === 0) return 'today';
+  if (n === 1) return 'tomorrow';
+  if (n === -1) return 'yesterday';
+  if (n > 1 && n <= 13) return `in ${n} days`;
+  return `on ${formatDate(v, 'long')}`;
+}
