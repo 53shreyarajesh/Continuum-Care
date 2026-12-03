@@ -80,6 +80,10 @@ npm run preview
 
 `preview` builds the site and serves it with the Care Assistant route from `server/index.mjs`.
 
+## GitHub Pages
+
+The [public CareLink demo](https://shankark2009.github.io/Continuum-Care/) deploys from `main` through GitHub Actions. It uses hash-based routes such as `/#/login` so bookmarked pages and refreshes work on Pages. The hosted demo uses fictional data and the Care Assistant’s built-in replies.
+
 ## Design
 
 - `design/DIRECTION.md`: the concept, tokens, type, colour, content and the signature (the dotted path from you to your doctor).
