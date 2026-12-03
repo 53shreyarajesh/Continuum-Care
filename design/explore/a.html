@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · The consulting room · CareLink</title>
+<style>
+@font-face { font-family: "Nunito"; src: url("https://cdn.jsdelivr.net/fontsource/fonts/nunito:vf@latest/latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ground: #f6f9fa; --surface: #ffffff; --ink: #102a43; --ink-2: #44596e; --rule: #d8e2e8;
+  --teal: #7fcdc4; --teal-deep: #0b6b63; --teal-wash: #e3f3f1;
+  --font: "Nunito", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 var(--font); }
+a { color: inherit; }
+.wrap { padding-inline: clamp(20px, 5vw, 88px); }
+header { display: flex; align-items: center; gap: 48px; height: 84px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.375rem; letter-spacing: -.01em; text-decoration: none; }
+.brand svg { width: 34px; height: 34px; }
+nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+nav a { text-decoration: none; padding: 8px 0; }
+nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--teal-deep); }
+.auth { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 1rem/1 var(--font); text-decoration: none; border: 1.5px solid transparent; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-soft { background: var(--teal); color: var(--ink); }
+.btn-quiet { border-color: var(--rule); background: var(--surface); }
+.hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; min-height: calc(100svh - 84px - 56px); padding-block: 24px 48px; }
+.copy { grid-column: 1 / span 5; }
+.kicker { font-weight: 700; color: var(--teal-deep); font-size: 1rem; margin: 0 0 20px; }
+h1 { font-weight: 700; font-size: clamp(2.75rem, 1.2rem + 4.6vw, 5.25rem); line-height: 1.0; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.lede { margin: 28px 0 0; max-width: 34ch; font-size: 1.25rem; color: var(--ink-2); text-wrap: pretty; }
+.actions { margin-top: 40px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.actions .link { font-weight: 700; color: var(--teal-deep); }
+.photo { grid-column: 7 / -1; margin-right: calc(-1 * clamp(20px, 5vw, 88px)); position: relative; height: min(76svh, 720px); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; border-radius: 28px 0 0 28px; display: block; }
+.note { position: absolute; left: -64px; bottom: 40px; width: 340px; background: rgb(255 255 255 / .86); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgb(255 255 255 / .9); border-radius: 20px; padding: 20px 22px; box-shadow: 0 24px 60px -24px rgb(16 42 67 / .35); }
+.note h2 { font-size: .9375rem; margin: 0 0 12px; font-weight: 800; display: flex; justify-content: space-between; }
+.note h2 span { color: var(--ink-2); font-weight: 600; }
+.note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9375rem; line-height: 1.4; }
+.note li { padding-left: 16px; position: relative; }
+.note li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.note .read { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: .875rem; font-weight: 700; color: var(--teal-deep); }
+.benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-block: 56px 96px; border-top: 1px solid var(--rule); }
+.benefits h3 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: -.01em; }
+.benefits p { margin: 0; color: var(--ink-2); font-size: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .note li, .note .read { animation: arrive 600ms var(--ease) both; }
+  .note li:nth-child(1) { animation-delay: 700ms; } .note li:nth-child(2) { animation-delay: 1300ms; } .note li:nth-child(3) { animation-delay: 1900ms; }
+  .note .read { animation-delay: 2700ms; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(10px); } }
+}
+@media (max-width: 900px) {
+  header { gap: 16px; } nav { display: none; }
+  .hero { display: block; min-height: 0; padding-top: 8px; }
+  .photo { margin: 32px calc(-1 * clamp(20px, 5vw, 88px)) 0; height: 360px; }
+  .photo img { border-radius: 0; }
+  .note { left: 20px; right: 20px; width: auto; bottom: -48px; }
+  .benefits { grid-template-columns: 1fr 1fr; padding-top: 96px; }
+  .auth .btn-quiet { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="11" fill="#102a43"/><path d="M11 17a6 6 0 0 1 6-6h0M23 17a6 6 0 0 1-6 6h0" stroke="#7fcdc4" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="17" cy="17" r="2.4" fill="#fff"/></svg>CareLink</a>
+    <nav aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <div class="auth"><a class="btn btn-quiet" href="#">Log in</a><a class="btn btn-primary" href="#">Sign up</a></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <p class="kicker">For patients of Lakeside General Hospital</p>
+        <h1>Your care team, closer than the waiting room</h1>
+        <p class="lede">CareLink lets you tell your doctor how you have been feeling a few days before your visit. They arrive having read it, so the appointment goes to a real conversation instead of paperwork.</p>
+        <div class="actions"><a class="btn btn-soft" href="#">Create your account</a><a class="link" href="#">How it works</a></div>
+      </div>
+      <div class="photo">
+        <img src="../../public/photos/listening-couch-1800.webp" alt="A doctor sits beside an older man on his sofa, listening closely" width="1800" height="1200">
+        <aside class="note" aria-label="Example of a visit summary">
+          <h2>Shared before Monday's visit <span>Sun 7:12 pm</span></h2>
+          <ul>
+            <li>Knee pain worse on stairs, about 6 out of 10</li>
+            <li>Sleeping less since the new tablets</li>
+            <li>Wants to ask about stopping ibuprofen</li>
+          </ul>
+          <p class="read">Dr. Imani Okafor read this on Monday, 8:05 am</p>
+        </aside>
+      </div>
+    </section>
+    <section class="benefits" aria-label="What changes">
+      <div><h3>Less waiting</h3><p>Check in from home. The forms are done before you arrive.</p></div>
+      <div><h3>Better-prepared visits</h3><p>Your doctor has read your notes before you sit down.</p></div>
+      <div><h3>Easier booking</h3><p>See your clinic's open times and pick one in two taps.</p></div>
+      <div><h3>One place for your records</h3><p>Visit summaries, referrals and insurance, together.</p></div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

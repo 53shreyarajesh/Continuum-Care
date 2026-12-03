@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · The tide pool · CareLink</title>
+<style>
+@font-face { font-family: "Fredoka"; src: url("https://cdn.jsdelivr.net/fontsource/fonts/fredoka:vf@latest/latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("https://cdn.jsdelivr.net/fontsource/fonts/atkinson-hyperlegible-next:vf@latest/latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ground: #cfece7; --ink: #0f2a40; --ink-2: #2f4d5f; --rule: rgb(15 42 64 / .18); --white: #fbfefd;
+  --navy: #0f2a40; --display: "Fredoka", system-ui, sans-serif; --text: "Atkinson Hyperlegible Next", system-ui, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 var(--text); }
+.wrap { padding-inline: clamp(20px, 5vw, 88px); }
+header { display: flex; align-items: center; gap: 40px; height: 84px; }
+.brand { font: 600 1.5rem/1 var(--display); color: var(--ink); text-decoration: none; }
+nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+nav a { color: var(--ink); text-decoration: none; }
+.auth { margin-left: auto; display: flex; gap: 10px; }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 999px; font: 600 1.0625rem/1 var(--display); text-decoration: none; border: 2px solid var(--navy); color: var(--navy); }
+.btn-solid { background: var(--navy); color: var(--white); }
+.hero { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; min-height: calc(100svh - 84px); }
+.copy { grid-column: 1 / span 6; }
+h1 { font: 500 clamp(3rem, 1.2rem + 5.4vw, 6.25rem)/.98 var(--display); letter-spacing: -.025em; margin: 0; }
+.lede { max-width: 36ch; margin: 28px 0 36px; color: var(--ink-2); font-size: 1.1875rem; }
+.art { grid-column: 7 / -1; position: relative; aspect-ratio: 1; max-height: 72svh; justify-self: center; width: 100%; }
+.art svg { width: 100%; height: 100%; overflow: visible; }
+.ring { fill: none; stroke: var(--navy); stroke-width: 1.5; opacity: .5; }
+.path { fill: none; stroke: var(--navy); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 10; }
+.cap { font: 600 15px/1 var(--text); fill: var(--ink); }
+.cap2 { font: 400 14px/1 var(--text); fill: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .ring { transform-box: fill-box; transform-origin: center; animation: ripple 8s ease-out infinite; }
+  .ring:nth-of-type(2) { animation-delay: 2.6s; } .ring:nth-of-type(3) { animation-delay: 5.2s; }
+  @keyframes ripple { from { transform: scale(.2); opacity: .7; } to { transform: scale(1); opacity: 0; } }
+  .path { animation: flow 14s linear infinite; } @keyframes flow { to { stroke-dashoffset: -240; } }
+}
+@media (max-width: 900px) { nav, .auth .btn:not(.btn-solid) { display: none; } .hero { display: block; padding-block: 24px 64px; } .art { margin-top: 24px; max-width: 420px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#">CareLink</a>
+    <nav aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <div class="auth"><a class="btn" href="#">Log in</a><a class="btn btn-solid" href="#">Sign up</a></div>
+  </header>
+  <main class="hero">
+    <div class="copy">
+      <h1>Your care team, closer than the waiting room</h1>
+      <p class="lede">Share how you are feeling a few days before your visit. Your doctor reads it ahead of time, so the appointment becomes a real conversation.</p>
+      <a class="btn btn-solid" href="#">Create your account</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <g transform="translate(140 360)"><circle class="ring" r="120"/><circle class="ring" r="120"/><circle class="ring" r="120"/><circle r="16" fill="#0f2a40"/></g>
+        <g transform="translate(390 150)"><circle r="16" fill="#fbfefd" stroke="#0f2a40" stroke-width="3"/></g>
+        <path class="path" d="M140 360 C 200 250, 300 300, 390 150"/>
+        <text class="cap" x="96" y="410">Your kitchen table</text><text class="cap2" x="96" y="430">Sunday, 7:12 pm</text>
+        <text class="cap" x="336" y="110">Dr. Okafor's desk</text><text class="cap2" x="336" y="130">Monday, 8:05 am</text>
+      </svg>
+    </div>
+  </main>
+</div>
+</body>
+</html>
