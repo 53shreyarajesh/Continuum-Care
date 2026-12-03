@@ -132,8 +132,14 @@ export function buildSchedule(): { appointments: Appointment[]; preps: VisitPrep
   // ---- Visit prep submissions ----
   const preps: VisitPrep[] = [];
   const submit = (a: Appointment, summary: PrepSummary, hoursBefore: number, reviewed = false) => {
-    const at = new Date(a.start);
+    let at = new Date(a.start);
     at.setHours(at.getHours() - hoursBefore);
+    // Never sent in the future: fall back to yesterday evening.
+    if (at.getTime() > Date.now()) {
+      at = new Date();
+      at.setDate(at.getDate() - 1);
+      at.setHours(19, 12, 0, 0);
+    }
     const p: VisitPrep = {
       id: `prep-${a.id}`,
       appointmentId: a.id,

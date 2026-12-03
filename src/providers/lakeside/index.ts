@@ -26,7 +26,7 @@ import { PATIENTS, ROSA_ID } from './patients';
 import { CHECKIN_QUESTIONS, buildCheckIns, buildDocuments, buildImaging, buildRecoveryPlans, buildReferrals, buildSummaries, buildThreads, flagCheckIn } from './records';
 import { buildSchedule } from './schedule';
 
-const STORE_KEY = 'carelink.lakeside-demo.v1';
+const STORE_KEY = 'carelink.lakeside-demo.v2';
 const DEMO_PASSWORD = 'lakeside-demo';
 
 interface Account {
