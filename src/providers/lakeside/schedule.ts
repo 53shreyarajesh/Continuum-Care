@@ -56,9 +56,9 @@ const SLOTS = ['08:30', '09:00', '09:40', '10:20', '11:00', '13:00', '13:40', '1
 
 // Deterministic pseudo-random numbers, so the schedule is stable within a day.
 function rng(seed: number) {
-  let s = seed;
+  let s = seed >>> 0;
   return () => {
-    s = (s * 1664525 + 1013904223) % 4294967296;
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
     return s / 4294967296;
   };
 }
