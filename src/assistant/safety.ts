@@ -38,14 +38,14 @@ export function checkSafety(text: string): SafetyResult {
   return { level: null };
 }
 
-export function safetyReply(result: SafetyResult, hospitalPhone: string): string {
+export function safetyReply(result: SafetyResult, hospitalPhone?: string): string {
   switch (result.level) {
     case 'crisis':
       return 'I am really glad you told me. You deserve support right now. Please call or text 988, the Suicide and Crisis Lifeline, any time, day or night. If you might act on these thoughts or are in danger, call 911. If you can, stay with someone you trust until you get help.';
     case 'emergency':
       return `What you describe (${result.reason}) can be an emergency. Please call 911 now, or have someone take you to the nearest emergency department. Do not drive yourself. If you are not sure, it is always okay to call.`;
     case 'urgent':
-      return `${cap(result.reason ?? 'This')} should be checked today. Please call your care team at ${hospitalPhone} now. If you cannot reach them, go to urgent care. If it gets worse quickly, or you have trouble breathing or chest pain, call 911.`;
+      return `${cap(result.reason ?? 'This')} should be checked today. Please call your care team${hospitalPhone ? ` at ${hospitalPhone}` : ''} now. If you cannot reach them, go to urgent care. If it gets worse quickly, or you have trouble breathing or chest pain, call 911.`;
     default:
       return '';
   }

@@ -1,15 +1,15 @@
+import { LINCOLNSHIRE, SITE } from '../../content/site';
 import type { Clinician, Organization } from '../types';
 
-// Fictional organizations and clinicians. Phone numbers use the 555-01xx range,
-// which is reserved for fiction.
+// Fictional organizations and clinicians for the CareLink demo.
 
 export const LAKESIDE: Organization = {
   id: 'org-lakeside',
   name: 'Lakeside General Hospital',
   shortName: 'Lakeside General',
   kind: 'hospital',
-  address: { line1: '2200 Harbor View Road', city: 'Lakeside', state: 'MI', zip: '49116' },
-  phone: '(269) 555-0140',
+  address: { line1: '2200 Harbor View Road', ...LINCOLNSHIRE },
+  phone: SITE.phone,
 };
 
 export const ORGANIZATIONS: Organization[] = [
@@ -20,8 +20,8 @@ export const ORGANIZATIONS: Organization[] = [
     shortName: 'Northside Clinic',
     kind: 'clinic',
     parentId: LAKESIDE.id,
-    address: { line1: '815 Maple Ridge Avenue', city: 'Lakeside', state: 'MI', zip: '49116' },
-    phone: '(269) 555-0167',
+    address: { line1: '815 Maple Ridge Avenue', ...LINCOLNSHIRE },
+    phone: SITE.phone,
   },
   {
     id: 'org-harbor',
@@ -29,8 +29,8 @@ export const ORGANIZATIONS: Organization[] = [
     shortName: 'Harbor Point',
     kind: 'clinic',
     parentId: LAKESIDE.id,
-    address: { line1: '41 Dune Street', city: 'Stevensville', state: 'MI', zip: '49127' },
-    phone: '(269) 555-0183',
+    address: { line1: '41 Prairie Grove Lane', city: 'Vernon Hills', state: 'IL', zip: '60061' },
+    phone: SITE.phone,
   },
 ];
 

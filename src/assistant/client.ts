@@ -20,7 +20,7 @@ async function askLive(history: ChatMessage[], ctx: AssistantContext): Promise<s
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        hospital: ctx.hospital,
+        hospital: ctx.hospitalPhone ? ctx.hospital : undefined,
         patientFirstName: ctx.firstName,
         messages: history.filter((m) => !m.urgency).map(({ role, content }) => ({ role, content })),
       }),

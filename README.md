@@ -2,7 +2,7 @@
 
 CareLink connects patients with their own doctor, clinic or hospital. Before a visit, patients tell their doctor how they have been feeling. After a hospital stay, they follow their recovery one day at a time. Doctors read all of it before the patient walks in.
 
-This is a working demo. Everything runs in the browser against fictional data for **Lakeside General Hospital**, so it needs no backend, database or account setup.
+This is a working demo. Everything runs in the browser against fictional data for **Lakeside General Hospital** in Lincolnshire, Illinois, so it needs no backend, database or account setup.
 
 ## Run it
 
@@ -21,8 +21,8 @@ Both use the password `lakeside-demo`. The sign-in pages also have a one-click d
 
 | Who | Where to sign in | Email |
 |---|---|---|
-| Rosa Delgado, a patient recovering from appendix surgery | `/login` | rosa.delgado@example.com |
-| Dr. Imani Okafor, internal medicine | `/provider/login` | imani.okafor@lakeside-general.example |
+| Rosa Delgado, a patient recovering from appendix surgery | `/login` | aaithal29@students.d125.org |
+| Dr. Imani Okafor, internal medicine | `/provider/login` | aaithal29@students.d125.org |
 
 You can also create a new patient account at `/signup`.
 

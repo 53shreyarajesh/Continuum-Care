@@ -1,12 +1,13 @@
-// CareLink's own contact details, used in the footer and on the Contact page.
-// Fictional for the demo: swap in the real ones before launch.
+// CareLink's demo contact details, shared by the public site and sample data.
+
+export const LINCOLNSHIRE = { city: 'Lincolnshire', state: 'IL', zip: '60069' };
 
 export const SITE = {
   name: 'CareLink',
   company: 'CareLink Health, Inc.',
-  address: ['120 Water Street, Suite 4', 'Lakeside, MI 49116'],
-  phone: '(269) 555-0199',
-  email: 'support@carelink.example',
-  hours: 'Monday to Friday, 8 am to 6 pm Eastern',
+  address: ['120 Willow Creek Lane, Suite 4', `${LINCOLNSHIRE.city}, ${LINCOLNSHIRE.state} ${LINCOLNSHIRE.zip}`],
+  phone: '+1 (847) 489-6016',
+  email: 'aaithal29@students.d125.org',
+  hours: 'Monday to Friday, 8 am to 6 pm Central',
   year: new Date().getFullYear(),
 };

@@ -6,7 +6,7 @@ import { Empty, ErrorState, Field, Loading, PainScale, YesNo, plural, useTitle }
 import { dayIso, daysFromToday, formatDate, formatTime, stamp } from '../lib/dates';
 import { useDirectory } from '../lib/directory';
 import { useAsync } from '../lib/useAsync';
-import { provider, type CheckIn, type RecoveryPlan, type RecoveryStep } from '../providers';
+import { careTeamPhone, provider, type CheckIn, type RecoveryPlan, type RecoveryStep } from '../providers';
 import { usePatient } from './PatientLayout';
 
 export const recoveryDay = (plan: RecoveryPlan) => 1 - daysFromToday(plan.dischargedOn);
@@ -162,7 +162,7 @@ function CheckInForm({ data, onDone }: { data: RecoveryData; onDone: (c: CheckIn
   );
 }
 
-function CheckInResult({ checkIn, plan, phone, onEdit }: { checkIn: CheckIn; plan: RecoveryPlan; phone: string; onEdit: () => void }) {
+function CheckInResult({ checkIn, plan, phone, onEdit }: { checkIn: CheckIn; plan: RecoveryPlan; phone?: string; onEdit: () => void }) {
   const dir = useDirectory();
   const who = dir.clinicianName(plan.clinicianId);
   if (checkIn.flags.length) {
@@ -177,8 +177,8 @@ function CheckInResult({ checkIn, plan, phone, onEdit }: { checkIn: CheckIn; pla
           now and may call you today.
         </p>
         <p>
-          Please call <a href={`tel:${phone.replace(/\D/g, '')}`}>{phone}</a> if you have not heard from them in a couple of hours, or sooner if it is getting
-          worse. For trouble breathing, chest pain, or if you feel very unwell, call 911.
+          Please call {phone ? <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a> : 'your own care team'} if you have not heard from them in a
+          couple of hours, or sooner if it is getting worse. For trouble breathing, chest pain, or if you feel very unwell, call 911.
         </p>
         <button type="button" className="text-btn" onClick={onEdit}>
           Change today’s answers
@@ -233,6 +233,7 @@ export function Recovery() {
   const { patient } = usePatient();
   const [editing, setEditing] = useState(false);
   const org = dir.organization(patient.organizationId) ?? provider.organization;
+  const phone = careTeamPhone(org);
 
   if (recovery.loading && !recovery.data) return <Loading lines={6} />;
   if (recovery.error) return <ErrorState error={recovery.error} retry={recovery.reload} what="your recovery plan" />;
@@ -295,7 +296,7 @@ export function Recovery() {
               Today’s check-in
             </h2>
             {today && !editing ? (
-              <CheckInResult checkIn={today} plan={plan} phone={org.phone} onEdit={() => setEditing(true)} />
+              <CheckInResult checkIn={today} plan={plan} phone={phone} onEdit={() => setEditing(true)} />
             ) : (
               <>
                 <p className="panel-lede">Two minutes. Your care team reads every check-in, and hears straight away if something looks off.</p>
@@ -326,10 +327,12 @@ export function Recovery() {
               ))}
             </ul>
             <p className="warning-call">
-              <a className="btn btn-quiet btn-sm" href={`tel:${org.phone.replace(/\D/g, '')}`}>
-                <Icon name="phone" />
-                {org.shortName} {org.phone}
-              </a>
+              {phone ? (
+                <a className="btn btn-quiet btn-sm" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
+                  <Icon name="phone" />
+                  {org.shortName} {phone}
+                </a>
+              ) : 'For medical concerns, use the care team number on your discharge instructions.'}
             </p>
           </section>
         </div>

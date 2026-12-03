@@ -130,7 +130,7 @@ export function PatientChart() {
             {p.pronouns ? ` · ${p.pronouns}` : ''} · Born {formatDate(p.dateOfBirth, 'full')} · {p.mrn}
           </p>
           <p className="chart-facts">
-            <a href={`tel:${p.phone.replace(/\D/g, '')}`}>{p.phone}</a> · {p.email} · {p.language}
+            <a href={`tel:${p.phone.replace(/[^\d+]/g, '')}`}>{p.phone}</a> · {p.email} · {p.language}
           </p>
           <div className="chart-tags">
             {p.allergies.length === 0 ? (

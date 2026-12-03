@@ -6,7 +6,7 @@ import { ChoiceGroup, Empty, Field, Loading, MultiChoice, PainScale, useTitle, u
 import { dayIso, daysFromToday, formatDate, formatTime, relativeDay, stamp, whenPhrase } from '../lib/dates';
 import { useDirectory } from '../lib/directory';
 import { useAsync } from '../lib/useAsync';
-import { provider, type Appointment, type VisitPrepAnswers, type YesNo } from '../providers';
+import { careTeamPhone, provider, type Appointment, type VisitPrepAnswers, type YesNo } from '../providers';
 import { SummaryView } from '../visitPrep/SummaryView';
 import { HESITANT_TOPICS, OVERALL, PAIN_AREAS, SYMPTOMS, activeFollowUps, alertsFor, buildSummary, emptyAnswers, type Alert } from '../visitPrep/model';
 import { DateTile } from './Home';
@@ -99,7 +99,7 @@ const STEP_LABELS: Record<StepId, string> = {
   review: 'Check and send',
 };
 
-function AlertList({ alerts, phone }: { alerts: Alert[]; phone: string }) {
+function AlertList({ alerts, phone }: { alerts: Alert[]; phone?: string }) {
   if (!alerts.length) return null;
   return (
     <div className="prep-alerts" role="alert">
@@ -113,7 +113,7 @@ function AlertList({ alerts, phone }: { alerts: Alert[]; phone: string }) {
             <p className="alert-actions">
               {a.level === 'emergency' && <a href="tel:911">Call 911</a>}
               {a.level === 'crisis' && <a href="tel:988">Call or text 988</a>}
-              <a href={`tel:${phone.replace(/\D/g, '')}`}>Call your care team, {phone}</a>
+              {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>Call your care team, {phone}</a>}
             </p>
           </div>
         </div>
@@ -162,6 +162,7 @@ function PrepFlow({ appt, patientMeds, onSent }: { appt: Appointment; patientMed
   const toast = useToast();
   const { patient } = usePatient();
   const org = dir.organization(patient.organizationId) ?? provider.organization;
+  const phone = careTeamPhone(org);
   const doctor = dir.clinicianName(appt.clinicianId);
   const doctorShort = doctor.split(' ').slice(0, 2).join(' ');
 
@@ -259,7 +260,7 @@ function PrepFlow({ appt, patientMeds, onSent }: { appt: Appointment; patientMed
             {doctorShort} will read it before your visit {whenPhrase(appt.start)} at {formatTime(appt.start)}. If something changes before then, you can update
             it here.
           </p>
-          {alerts.length > 0 && <AlertList alerts={alerts} phone={org.phone} />}
+          {alerts.length > 0 && <AlertList alerts={alerts} phone={phone} />}
           <div className="form-actions">
             <Link className="btn" to="/app">
               Back to Home
@@ -364,7 +365,7 @@ function PrepFlow({ appt, patientMeds, onSent }: { appt: Appointment; patientMed
 
           {step === 'more' && (
             <div className="prep-body">
-              <AlertList alerts={alerts} phone={org.phone} />
+              <AlertList alerts={alerts} phone={phone} />
               {groups.map((g) => (
                 <div key={g.id} className="followup-group">
                   <h3>{g.title}</h3>
@@ -463,7 +464,7 @@ function PrepFlow({ appt, patientMeds, onSent }: { appt: Appointment; patientMed
           {step === 'review' && (
             <div className="prep-body">
               <p className="muted">This is exactly what {doctorShort} will see. Tap a step on the left to change anything.</p>
-              <AlertList alerts={alerts} phone={org.phone} />
+              <AlertList alerts={alerts} phone={phone} />
               <SummaryView summary={summary} />
             </div>
           )}

@@ -1,64 +1,65 @@
+import { LINCOLNSHIRE, SITE } from '../content/site';
 import type { Place } from './index';
 
-// Sample listings for the demo. Names, addresses and phone numbers are made up.
+// Sample listings for the demo. Names, street addresses and listing coordinates are fictional.
 
 export type SamplePlace = Omit<Place, 'distanceMiles'> & { at: [number, number] };
 
 export const ZIP_CENTERS: Record<string, { name: string; center: [number, number] }> = {
-  '49116': { name: 'Lakeside, MI', center: [41.8459, -86.6648] },
-  '49127': { name: 'Stevensville, MI', center: [42.0145, -86.5195] },
-  '49085': { name: 'St. Joseph, MI', center: [42.0939, -86.4842] },
-  '49022': { name: 'Benton Harbor, MI', center: [42.1167, -86.4542] },
-  '49106': { name: 'Bridgman, MI', center: [41.9431, -86.5567] },
-  '49117': { name: 'New Buffalo, MI', center: [41.7939, -86.7439] },
-  '49125': { name: 'Sawyer, MI', center: [41.8834, -86.5937] },
-  '49128': { name: 'Three Oaks, MI', center: [41.7987, -86.6106] },
+  [LINCOLNSHIRE.zip]: { name: `${LINCOLNSHIRE.city}, ${LINCOLNSHIRE.state}`, center: [42.1959, -87.9244] },
+  '60061': { name: 'Vernon Hills, IL', center: [42.2334, -87.9605] },
+  '60015': { name: 'Deerfield, IL', center: [42.1712, -87.8917] },
+  '60048': { name: 'Libertyville, IL', center: [42.2809, -87.9533] },
+  '60089': { name: 'Buffalo Grove, IL', center: [42.1674, -87.9608] },
+  '60062': { name: 'Northbrook, IL', center: [42.1254, -87.8465] },
+  '60045': { name: 'Lake Forest, IL', center: [42.2374, -87.8743] },
+  '60047': { name: 'Lake Zurich, IL', center: [42.2016, -88.0463] },
 };
 
 let i = 0;
-const place = (category: Place['category'], name: string, address: string, phone: string, hours: string, at: [number, number], specialty?: string): SamplePlace => ({
+const place = (category: Place['category'], name: string, address: string, hours: string, at: [number, number], specialty?: string): SamplePlace => ({
   id: `pl-${++i}`,
   category,
   name,
   address,
-  phone,
+  phone: SITE.phone,
   hours,
   at,
   specialty,
 });
 
 export const SAMPLE_PLACES: SamplePlace[] = [
-  place('pharmacy', 'Harbor Street Pharmacy', '118 Harbor Street, Lakeside, MI 49116', '(269) 555-0110', 'Mon to Sat 8 am to 8 pm, Sun 10 am to 4 pm', [41.8471, -86.6611]),
-  place('pharmacy', 'Lakeside General Outpatient Pharmacy', '2200 Harbor View Road, Lakeside, MI 49116', '(269) 555-0145', 'Every day 7 am to 10 pm', [41.8502, -86.6702]),
-  place('pharmacy', 'Dunes Family Pharmacy', '5240 Red Arrow Highway, Stevensville, MI 49127', '(269) 555-0113', 'Mon to Fri 9 am to 7 pm, Sat 9 am to 2 pm', [42.0098, -86.5241]),
-  place('pharmacy', 'Bluff Street Drug and Compounding', '402 Bluff Street, St. Joseph, MI 49085', '(269) 555-0114', 'Mon to Fri 8:30 am to 6 pm', [42.1102, -86.4808]),
-  place('pharmacy', 'Red Arrow Pharmacy', '9810 Red Arrow Highway, Bridgman, MI 49106', '(269) 555-0115', 'Mon to Sat 9 am to 6 pm', [41.9426, -86.5589]),
-  place('pharmacy', 'Three Oaks Apothecary', '14 North Elm Street, Three Oaks, MI 49128', '(269) 555-0116', 'Mon to Fri 9 am to 5:30 pm', [41.7989, -86.6118]),
-  place('pharmacy', 'Pipestone Community Pharmacy', '1650 Pipestone Road, Benton Harbor, MI 49022', '(269) 555-0117', 'Open 24 hours', [42.0968, -86.4412]),
-  place('pharmacy', 'Whittaker Street Rx', '29 Whittaker Street, New Buffalo, MI 49117', '(269) 555-0120', 'Mon to Sat 9 am to 7 pm', [41.7944, -86.7447]),
+  place('pharmacy', 'Harbor Street Pharmacy', '118 Harbor Street, Lincolnshire, IL 60069', 'Mon to Sat 8 am to 8 pm, Sun 10 am to 4 pm', [42.1965, -87.9226]),
+  place('pharmacy', 'Lakeside General Outpatient Pharmacy', '2200 Harbor View Road, Lincolnshire, IL 60069', 'Every day 7 am to 10 pm', [42.1981, -87.9271]),
+  place('pharmacy', 'Prairie Grove Family Pharmacy', '5240 Prairie Grove Lane, Vernon Hills, IL 60061', 'Mon to Fri 9 am to 7 pm, Sat 9 am to 2 pm', [42.2311, -87.9628]),
+  place('pharmacy', 'Bluff Street Drug and Compounding', '402 Bluff Street, Deerfield, IL 60015', 'Mon to Fri 8:30 am to 6 pm', [42.1793, -87.8900]),
+  place('pharmacy', 'Willow Bend Pharmacy', '9810 Willow Bend Drive, Buffalo Grove, IL 60089', 'Mon to Sat 9 am to 6 pm', [42.1671, -87.9619]),
+  place('pharmacy', 'Lake Zurich Apothecary', '14 North Elm Street, Lake Zurich, IL 60047', 'Mon to Fri 9 am to 5:30 pm', [42.2017, -88.0469]),
+  place('pharmacy', 'Libertyville Community Pharmacy', '1650 Meadow Ridge Road, Libertyville, IL 60048', 'Open 24 hours', [42.2709, -87.9468]),
+  place('pharmacy', 'Meadow Lane Rx', '29 Meadow Lane, Northbrook, IL 60062', 'Mon to Sat 9 am to 7 pm', [42.1257, -87.8469]),
 
-  place('hospital', 'Lakeside General Hospital', '2200 Harbor View Road, Lakeside, MI 49116', '(269) 555-0140', 'Emergency department open 24 hours', [41.8502, -86.6702]),
-  place('hospital', 'Lakeside Urgent Care, Northside', '815 Maple Ridge Avenue, Lakeside, MI 49116', '(269) 555-0168', 'Every day 8 am to 9 pm', [41.8618, -86.6594]),
-  place('hospital', 'Lakeshore Regional Medical Center', '1200 Lakeshore Drive, St. Joseph, MI 49085', '(269) 555-0121', 'Emergency department open 24 hours', [42.0889, -86.4917]),
-  place('hospital', 'Benton Harbor Community Hospital', '700 Territorial Road, Benton Harbor, MI 49022', '(269) 555-0122', 'Emergency department open 24 hours', [42.1158, -86.4434]),
-  place('hospital', 'Dunes Urgent Care', '3100 John Beers Road, Stevensville, MI 49127', '(269) 555-0123', 'Every day 9 am to 7 pm', [42.0211, -86.5079]),
+  place('hospital', 'Lakeside General Hospital', '2200 Harbor View Road, Lincolnshire, IL 60069', 'Emergency department open 24 hours', [42.1981, -87.9271]),
+  place('hospital', 'Lakeside Urgent Care, Northside', '815 Maple Ridge Avenue, Lincolnshire, IL 60069', 'Every day 8 am to 9 pm', [42.2039, -87.9217]),
+  place('hospital', 'Lakeshore Regional Medical Center', '1200 Lakeshore Drive, Deerfield, IL 60015', 'Emergency department open 24 hours', [42.1687, -87.8954]),
+  place('hospital', 'Libertyville Community Hospital', '700 Oak Grove Road, Libertyville, IL 60048', 'Emergency department open 24 hours', [42.2805, -87.9479]),
+  place('hospital', 'Prairie Grove Urgent Care', '3100 Prairie View Road, Vernon Hills, IL 60061', 'Every day 9 am to 7 pm', [42.2367, -87.9547]),
 
-  place('doctor', 'Lakeside General Internal Medicine', '2200 Harbor View Road, Suite 310, Lakeside, MI 49116', '(269) 555-0143', 'Mon to Fri 8 am to 5 pm', [41.8502, -86.6702], 'Internal medicine'),
-  place('doctor', 'Northside Family Medicine', '815 Maple Ridge Avenue, Lakeside, MI 49116', '(269) 555-0167', 'Mon to Fri 8 am to 6 pm, Sat 9 am to noon', [41.8618, -86.6594], 'Family medicine'),
-  place('doctor', 'Harbor Point Family Health', '41 Dune Street, Stevensville, MI 49127', '(269) 555-0183', 'Mon to Fri 7:30 am to 5 pm', [42.0151, -86.5213], 'Family medicine'),
-  place('doctor', 'Little Dunes Pediatrics', '226 Shore Acres Road, Bridgman, MI 49106', '(269) 555-0126', 'Mon to Fri 8 am to 5 pm', [41.9387, -86.5641], 'Pediatrics'),
-  place('doctor', 'Lakeside Children’s Clinic', '90 Orchard Lane, Lakeside, MI 49116', '(269) 555-0127', 'Mon to Fri 8 am to 4:30 pm', [41.8433, -86.6571], 'Pediatrics'),
-  place('doctor', 'Heart and Vascular Center at Lakeside General', '2200 Harbor View Road, 4th floor, Lakeside, MI 49116', '(269) 555-0148', 'Mon to Fri 8 am to 4:30 pm', [41.8502, -86.6702], 'Cardiology'),
-  place('doctor', 'St. Joseph Cardiology Associates', '1310 Lakeshore Drive, St. Joseph, MI 49085', '(269) 555-0128', 'Mon to Fri 8 am to 5 pm', [42.0871, -86.4922], 'Cardiology'),
-  place('doctor', 'Lakeshore Skin and Dermatology', '3870 Niles Road, St. Joseph, MI 49085', '(269) 555-0130', 'Mon to Thu 8 am to 5 pm, Fri 8 am to noon', [42.0711, -86.4699], 'Dermatology'),
-  place('doctor', 'Lakeside Orthopedics and Sports Medicine', '2200 Harbor View Road, Building B, Lakeside, MI 49116', '(269) 555-0150', 'Mon to Fri 7:30 am to 5 pm', [41.8507, -86.6689], 'Orthopedics'),
-  place('doctor', 'Lakeshore Foot and Ankle', '5100 Cleveland Avenue, Stevensville, MI 49127', '(269) 555-0129', 'Mon to Fri 8 am to 4 pm', [42.0035, -86.5072], 'Podiatry'),
-  place('doctor', 'Dunes Women’s Health', '4400 Red Arrow Highway, Stevensville, MI 49127', '(269) 555-0133', 'Mon to Fri 8 am to 5 pm', [42.0189, -86.5302], 'Obstetrics and gynecology'),
-  place('doctor', 'Northside Dental Clinic', '815 Maple Ridge Avenue, Room 4, Lakeside, MI 49116', '(269) 555-0169', 'Mon to Fri 7 am to 4 pm', [41.8618, -86.6594], 'Dentistry'),
-  place('doctor', 'Three Oaks Family Dentistry', '7 Ash Street, Three Oaks, MI 49128', '(269) 555-0134', 'Tue to Sat 8 am to 4 pm', [41.7978, -86.6094], 'Dentistry'),
-  place('doctor', 'Lakeside Behavioral Health', '2240 Harbor View Road, Lakeside, MI 49116', '(269) 555-0153', 'Mon to Fri 8 am to 7 pm', [41.8511, -86.6721], 'Mental health'),
-  place('doctor', 'Harbor Counseling Collective', '310 State Street, St. Joseph, MI 49085', '(269) 555-0135', 'Mon to Sat by appointment', [42.1093, -86.4816], 'Mental health'),
-  place('doctor', 'Lakeshore Eye Center', '2905 Niles Avenue, St. Joseph, MI 49085', '(269) 555-0138', 'Mon to Fri 8 am to 5 pm', [42.0812, -86.4733], 'Eye care'),
-  place('doctor', 'Lakeside Rehabilitation and Physical Therapy', '2200 Harbor View Road, Building B, lower level, Lakeside, MI 49116', '(269) 555-0158', 'Mon to Fri 7 am to 7 pm', [41.8507, -86.6689], 'Physical therapy'),
-  place('doctor', 'Bridgman Physical Therapy', '4380 Lake Street, Bridgman, MI 49106', '(269) 555-0139', 'Mon to Thu 7 am to 6 pm', [41.9449, -86.5523], 'Physical therapy'),
+  place('doctor', 'Lakeside General Internal Medicine', '2200 Harbor View Road, Suite 310, Lincolnshire, IL 60069', 'Mon to Fri 8 am to 5 pm', [42.1981, -87.9271], 'Internal medicine'),
+  place('doctor', 'Northside Family Medicine', '815 Maple Ridge Avenue, Lincolnshire, IL 60069', 'Mon to Fri 8 am to 6 pm, Sat 9 am to noon', [42.2039, -87.9217], 'Family medicine'),
+  place('doctor', 'Harbor Point Family Health', '41 Prairie Grove Lane, Vernon Hills, IL 60061', 'Mon to Fri 7:30 am to 5 pm', [42.2337, -87.9614], 'Family medicine'),
+  place('doctor', 'Prairie Pediatrics', '226 Prairie Lane, Buffalo Grove, IL 60089', 'Mon to Fri 8 am to 5 pm', [42.1652, -87.9645], 'Pediatrics'),
+  place('doctor', 'Lakeside Children’s Clinic', '90 Orchard Lane, Lincolnshire, IL 60069', 'Mon to Fri 8 am to 4:30 pm', [42.1946, -87.9206], 'Pediatrics'),
+  place('doctor', 'Heart and Vascular Center at Lakeside General', '2200 Harbor View Road, 4th floor, Lincolnshire, IL 60069', 'Mon to Fri 8 am to 4:30 pm', [42.1981, -87.9271], 'Cardiology'),
+  place('doctor', 'Deerfield Cardiology Associates', '1310 Lakeshore Drive, Deerfield, IL 60015', 'Mon to Fri 8 am to 5 pm', [42.1678, -87.8957], 'Cardiology'),
+  place('doctor', 'Lakeshore Skin and Dermatology', '3870 Timber Ridge Road, Deerfield, IL 60015', 'Mon to Thu 8 am to 5 pm, Fri 8 am to noon', [42.1598, -87.8845], 'Dermatology'),
+  place('doctor', 'Lakeside Orthopedics and Sports Medicine', '2200 Harbor View Road, Building B, Lincolnshire, IL 60069', 'Mon to Fri 7:30 am to 5 pm', [42.1983, -87.9265], 'Orthopedics'),
+  place('doctor', 'Lakeshore Foot and Ankle', '5100 Willow Lane, Vernon Hills, IL 60061', 'Mon to Fri 8 am to 4 pm', [42.2279, -87.9544], 'Podiatry'),
+  place('doctor', 'Prairie Women’s Health', '4400 Prairie Grove Lane, Vernon Hills, IL 60061', 'Mon to Fri 8 am to 5 pm', [42.2356, -87.9658], 'Obstetrics and gynecology'),
+  place('doctor', 'Northside Dental Clinic', '815 Maple Ridge Avenue, Room 4, Lincolnshire, IL 60069', 'Mon to Fri 7 am to 4 pm', [42.2039, -87.9217], 'Dentistry'),
+  place('doctor', 'Lake Zurich Family Dentistry', '7 Ash Street, Lake Zurich, IL 60047', 'Tue to Sat 8 am to 4 pm', [42.2011, -88.0457], 'Dentistry'),
+  place('doctor', 'Lakeside Behavioral Health', '2240 Harbor View Road, Lincolnshire, IL 60069', 'Mon to Fri 8 am to 7 pm', [42.1985, -87.9281], 'Mental health'),
+  place('doctor', 'Harbor Counseling Collective', '310 State Street, Deerfield, IL 60015', 'Mon to Sat by appointment', [42.1789, -87.8904], 'Mental health'),
+  place('doctor', 'Lakeshore Eye Center', '2905 Meadow Ridge Avenue, Deerfield, IL 60015', 'Mon to Fri 8 am to 5 pm', [42.1649, -87.8862], 'Eye care'),
+  place('doctor', 'Lakeside Rehabilitation and Physical Therapy', '2200 Harbor View Road, Building B, lower level, Lincolnshire, IL 60069', 'Mon to Fri 7 am to 7 pm', [42.1983, -87.9265], 'Physical therapy'),
+  place('doctor', 'Buffalo Grove Physical Therapy', '4380 Willow Grove Road, Buffalo Grove, IL 60089', 'Mon to Thu 7 am to 6 pm', [42.1683, -87.9586], 'Physical therapy'),
 ];
