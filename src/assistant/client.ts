@@ -14,7 +14,7 @@ export interface ChatMessage {
 let live: boolean | null = null; // null until the first try
 
 async function askLive(history: ChatMessage[], ctx: AssistantContext): Promise<string | null> {
-  if (live === false) return null;
+  if (!config.assistantEndpoint || live === false) return null;
   try {
     const res = await fetch(config.assistantEndpoint, {
       method: 'POST',

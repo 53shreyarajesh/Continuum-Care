@@ -13,8 +13,8 @@ export interface Photo {
 }
 
 const photo = (file: string, height: number, alt: string, photographer: string, slug: string): Photo => ({
-  src: `/photos/${file}-1800.webp`,
-  small: `/photos/${file}-900.webp`,
+  src: `${import.meta.env.BASE_URL}photos/${file}-1800.webp`,
+  small: `${import.meta.env.BASE_URL}photos/${file}-900.webp`,
   width: 1800,
   height,
   alt,

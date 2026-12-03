@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
+import { SkipLink } from '../components/ui';
 import { PHOTO_CREDITS } from '../content/photoCredits';
 import { SITE } from '../content/site';
 import { useAuth } from '../lib/auth';
@@ -23,9 +24,7 @@ export function SiteLayout() {
 
   return (
     <div className="site">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
       <SiteHeader menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="main" tabIndex={-1}>
         <Outlet />

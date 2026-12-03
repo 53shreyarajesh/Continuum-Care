@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { Icon, type IconName } from '../components/Icon';
 import { Logo } from '../components/Logo';
-import { initials } from '../components/ui';
+import { initials, SkipLink } from '../components/ui';
 import { useAuth } from '../lib/auth';
 
 export interface NavItem {
@@ -113,9 +113,7 @@ export function AppShell({ variant, home, nav, actions, menu, floating, subtitle
 
   return (
     <div className={`app app-${variant}`}>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      <SkipLink />
       <header className="app-top">
         <div className="app-top-inner">
           <Logo to={home} label="CareLink, go to Home" />

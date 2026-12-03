@@ -10,7 +10,25 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
+import { isGitHubPages } from '../config';
 import { Icon, type IconName } from './Icon';
+
+export function SkipLink() {
+  return (
+    <a
+      className="skip-link"
+      href="#main"
+      onClick={(event) => {
+        if (isGitHubPages) {
+          event.preventDefault();
+          document.getElementById('main')?.focus();
+        }
+      }}
+    >
+      Skip to content
+    </a>
+  );
+}
 
 // ---------- Page title ----------
 
