@@ -99,3 +99,27 @@ About: three steps told as the week timeline (from B), how information is protec
 ## Voice
 
 Talks like a good nurse on the phone: short sentences, plain words, says exactly what happens next, never cheerful about symptoms.
+
+## Content
+
+Written before layout. Every string passes the voice line above. Nothing mentions artificial intelligence.
+
+### Home
+
+1. **Hero.** H1 "Your care team, closer than the waiting room". Lede: "Tell your doctor how you have been feeling a few days before your visit, in a few taps. They read it before you arrive, so your time together goes to what matters. Coming home from the hospital? CareLink turns your discharge papers into simple steps for each day." Primary "Create your account"; text link "See how it works". Evidence: photo `listening-couch`; the example summary card ("Example visit prep", "Belly pain 3 of 10, down from 6 last week", "No fever since Thursday", "Wants to ask: when can I drive again?", then "Read by Dr. Imani Okafor, Monday 8:05 am"); the path's start node "Your kitchen table / Sunday, 7:12 pm".
+2. **What changes for you.** Four benefits as type: Less waiting; Visits that start prepared; Booking without the phone tag; Your records in one place. Each is two sentences, specific.
+3. **After a hospital stay.** "Your discharge papers, one day at a time." The object is a real day of Rosa's plan (day 12: levothyroxine before breakfast, check the incision, two 15-minute walks, six glasses of water, nothing heavier than a gallon of milk, evening check-in). Copy says the care team hears about anything that looks off the same day.
+4. **Lakeside band.** "Now connecting patients of Lakeside General Hospital", the address and phone, Northside Clinic and Harbor Point Family Health, photo `bright-atrium`, "Create your account".
+5. **Footer (navy).** Contact, the CareLink links, Privacy / Terms / Accessibility, a short accessibility statement, photo credits, "CareLink is not for emergencies. If you think you are having a medical emergency, call 911."
+
+### About
+
+H1 "How CareLink works". The three steps as a week (from B): "Any day: create your account and connect to your provider", "3 to 7 days before: share how you are feeling", "Visit day: meet your doctor prepared". Then "How your information is protected" (five plain commitments) and "Why CareLink exists" (the discharge-papers story; no statistics we cannot source).
+
+### Contact
+
+H1 "Contact us". Form: name, email, topic (My account, Connecting my hospital or clinic, Privacy and my information, Something else), message, "Send message". Then "Find care near you": zip code, category (Pharmacies, Hospitals and urgent care, Doctors by specialty), results with name, address, distance, phone and hours. A line says the listings are samples.
+
+### Portals
+
+Patient: Home is "Today" (recovery steps and the evening check-in), the next visit and its prep, referrals to book, new messages. Provider: Home is today's visits in time order with prep status, then "Needs your review" (new visit prep, flagged check-ins, unread messages, referrals not booked). Empty, loading and error states are written per screen in code: one sentence of what goes here and the action that fills it.
